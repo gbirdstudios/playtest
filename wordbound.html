@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.8.0 · G-Bird Studios</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.8.3 · G-Bird Studios</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102539;color:#fff6d9;font:600 16px system-ui,sans-serif;text-align:center;user-select:none}button{color:inherit;background:#23445a;border:none;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:0 3px #091f30;touch-action:manipulation}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}
 header,.row,nav{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(94%,560px)}header{height:62px}header button{padding:8px 13px;font-size:20px}h1{font:1000 23px system-ui;letter-spacing:-1px;margin:0}em{color:#ffbf50;font-style:normal}#cash{display:flex;align-items:center;gap:6px;color:#ffda77}i{display:inline-block;width:17px;height:17px;background:#ef9225;border:3px solid #ffd563;border-radius:50%;box-shadow:0 2px #974e20,inset 2px 1px #ffb72f;vertical-align:-2px}
@@ -20,7 +20,7 @@ header{gap:7px}header button{padding:8px 10px}h1{margin-right:auto}#cash{font-si
 .item{display:flex;align-items:center;text-align:left;font-size:15px;gap:10px;padding:3px;border-bottom:1px solid #ffffff14}.item canvas{width:54px;height:36px}.item button{margin-left:auto;font-size:14px;padding:8px 10px;min-width:77px}.item button:disabled{opacity:.68}.item .gold{color:#172e41}
 @media(max-width:390px){h1{font-size:19px}header button{padding:7px}#cash{font-size:13px}#music{min-width:32px}}
 
-#skip{background:#294e62;border:1px solid #588398;color:#e3f6ee;box-shadow:none;font-size:13px;padding:7px 11px;border-radius:20px}
+#finishHunt{background:#294e62;border:1px solid #588398;color:#e3f6ee;box-shadow:none;font-size:13px;padding:7px 11px;border-radius:20px}
 .row{margin:8px auto;gap:9px;width:min(95%,470px)}#grid button.skipped{color:#ffd082;outline:1px dashed #ebb462}
 #grid button{margin:4px;padding:7px 0}#place{border:1px solid #ffe6a755}
 #slots .yes b{animation:bloom .32s ease-out}
@@ -54,8 +54,8 @@ body.expert section{height:18svh;min-height:120px}body.expert #wheel{width:min(6
 #guide button{min-height:44px;font-size:15px}
 #guide .chapter{display:block;width:100%;text-align:left;margin:9px 0;padding-left:16px}
 .gActions button{flex:1;margin:0}
-#guide #gSkip,#how,.explain{background:transparent;color:#b4e9e1;box-shadow:none;font-size:14px}
-#how{padding:9px 14px}#guide #gSkip{margin:6px 0 -12px}
+#guide #closeTour,#how,.explain{background:transparent;color:#b4e9e1;box-shadow:none;font-size:14px}
+#how{padding:9px 14px}#guide #closeTour{margin:6px 0 -12px}
 dialog .explain{padding:4px 10px;margin:0 0 6px;text-decoration:underline;text-underline-offset:4px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{gap:4px}#cash{font-variant-numeric:tabular-nums}#coins{overflow-wrap:anywhere}
@@ -95,14 +95,81 @@ body #wheel,body.late #wheel,body.expert #wheel{width:min(67vw,29svh,320px);min-
 #petShortcut canvas{width:32px;height:24px}
 @media(max-width:400px){#petShortcut span{display:none}#petShortcut{padding:6px}}
 @media(max-height:700px){#petScene{max-height:95px}.petGrid canvas{max-width:60px}}
+
+:root{--tray:calc(64px + env(safe-area-inset-bottom))}
+body{padding-bottom:var(--tray)}
+.dock{position:fixed;z-index:9;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,545px);height:var(--tray);padding:3px 4px calc(4px + env(safe-area-inset-bottom));gap:1px;background:#112c41;border:1px solid #355970;border-bottom:none;border-radius:19px 19px 0 0;box-shadow:0 -4px 16px #061b2c55}
+.dock button{display:grid;justify-items:center;align-content:center;gap:4px;padding:0;flex:1;box-shadow:none;color:#c9eee9;background:none;white-space:nowrap;font-size:clamp(10px,2.9vw,13px)}
+.dock svg{position:static;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button:hover,.dock button:focus-visible{background:#214359}
+#saveWarning{position:fixed;top:0;left:0;width:100%;z-index:11;margin:0;padding:10px;background:#732e24}
+#pay small{letter-spacing:2px;color:#81d9c5}
+#pay h2{margin:16px auto 5px}
+#pay button{min-width:95px;margin:6px 3px}
+#hint{font-size:clamp(12px,3.5vw,15px)}
+@media(max-height:710px){
+body #wheel,body.late #wheel,body.expert #wheel{min-width:180px;width:min(60vw,30svh)}
+#msg{height:27px;font-size:12px;padding-top:5px}
+#word:empty{height:13px}
+nav{margin:10px auto 6px;gap:7px}
+#slots,body.expert #slots{gap:5px 7px}
+.row{font-size:12px;margin:4px auto}
+#slots b,body.expert #slots b{height:18px;line-height:18px;width:4vw;font-size:12px}
+#finishHunt{padding:5px 8px}
+}
+@media(max-width:365px){.dock button{font-size:10px}#pay button{padding:10px}}
+
+body section,body.late section,body.expert section{height:min(47svh,93vw,510px)}
+body #wheel,body.late #wheel,body.expert #wheel{width:min(56vw,24.6svh,274px);min-width:min(168px,60vw)}
+#wheel .tile{width:23%;height:23%;font-size:clamp(19px,2.9svh,28px)}
+#mix{width:24%;height:24%}
+#readout{display:flex;align-items:center;justify-content:center;gap:7px;max-width:510px;margin:3px auto 4px;padding:0 7px;min-height:36px}
+#readout #msg,#readout #word{height:auto;padding:0;line-height:1.15}
+#readout #msg{font-size:clamp(12px,3.3vw,14px)}
+#readout #word{font-size:clamp(17px,5vw,22px);letter-spacing:2px}
+#readout #word:empty,#readout #msg:has(+ #word:not(:empty)){display:none}
+#readout #secret{position:static;transform:none;font-size:12px;padding:6px 10px;min-height:34px;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:530px){
+ .row{margin:4px auto;gap:7px}#finishHunt{padding:5px 9px;font-size:12px}
+ nav{margin:10px auto 5px}nav button{padding:10px 3px}
+ body #slots,body.expert #slots{gap:5px 7px}
+ #slots b,body.expert #slots b{width:4.1vw;height:20px;line-height:20px;font-size:13px}
+ body.expert #slots b{width:3.9vw}
+}
+@media(max-height:710px){
+ #slots b,body.expert #slots b{width:3.85vw;height:17px;line-height:17px;font-size:12px}
+ #readout{margin:3px auto;min-height:33px}
+}
+#how,#extras{margin-top:24px}
+@media(max-width:530px){
+ body.expert #slots div{gap:2px}
+ body.expert #slots b{width:3.44vw}
+ body.expert #slots{gap:5px 6px}
+}
+#cinema{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;box-shadow:none;margin:0;padding:0;overflow:hidden;animation:none;color:#fff6d9}
+#cinema::backdrop{background:transparent}
+#film{position:absolute;left:0;top:0;width:100%;height:100%}
+#cinema div{position:absolute;left:0;right:0;text-align:center;top:10%;text-shadow:0 2px 7px #081729}
+#cinema small{color:#ffce73;font-size:11px;letter-spacing:3px}
+#cinema strong{display:block;font-size:clamp(18px,5vw,28px);margin-top:4px}
+.album{font-size:14px}.album h2{margin:12px 0 4px}.album small{display:block;font-size:11px;color:#abd1de;margin-top:4px;letter-spacing:0}
+.albumTop,.record{display:flex;align-items:center;gap:9px}.albumTop{justify-content:space-between;position:sticky;top:-16px;background:#122c41;padding:7px 4px;z-index:2;color:#ffdc8b}
+.album button,#songs{padding:10px 12px;min-height:42px;font-size:13px;margin:0}
+.record{text-align:left;padding:10px 5px;border-bottom:1px solid #b4f5ff26}.record.current{background:#254859;border-radius:12px;color:#ffdb82}
+.record>div{flex:1}.record button{min-width:72px;padding:8px 6px}.album button:disabled{opacity:.8;color:#b9dce6}
+.disc{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#122939;border:2px solid #ffffff55;background:#76e4be}
+.d1{background:#ffbd69}.d2{background:#94d7ff}.d3{background:#d4a5ff}
+#songs{display:block;width:96%;margin:10px auto 5px;color:#ffdc89;border:1px solid #ffdc8977}
+@media(max-width:370px){.album{font-size:13px}.disc{display:none}.album button{font-size:12px}}
+#cinema button{position:absolute;bottom:max(6%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1b3c52;border:1px solid #54818c;font-size:14px}
 </style>
 <header><button id=menu aria-label="Level menu">☰</button><h1>WORD<em>BOUND</em></h1><button id=music aria-label="Toggle music">♫</button><button id=cash aria-label="Coin shop">Shop <i></i><span id=coins></span></button></header>
-<section><canvas id=art></canvas><button id=petShortcut aria-label="Choose companion"><canvas width=40 height=30 id=petBadge></canvas><span>Pets</span></button><div id=place></div><button id=secret hidden></button></section>
-<div class=row><span id=level></span><button id=skip>Skip round</button><div id=track><div id=bar></div></div><span id=count></span></div>
-<div id=slots></div><div id=msg role=status></div><div id=word></div>
+<section><canvas id=art></canvas><button id=petShortcut aria-label="Choose companion"><canvas width=40 height=30 id=petBadge></canvas><span>Pets</span></button><div id=place></div></section>
+<div class=row><span id=level></span><button id=finishHunt hidden>Finish</button><div id=track><div id=bar></div></div><span id=count></span></div>
+<div id=slots></div><div id=readout><button id=secret hidden></button><div id=msg role=status></div><div id=word></div></div>
 <div id=wheel><svg viewBox="0 0 300 300"><polyline id=line fill=none stroke="#ffc251" stroke-width=13 stroke-linecap=round stroke-linejoin=round /></svg><button id=mix aria-label="Shuffle letters">⟳</button></div>
 <nav><button id=clear>Clear</button><button id=submit class=gold>Submit</button><button id=hint>Hint <i></i> 10</button></nav>
-<div class=dock><button id=atlas>World map</button><button id=island>My island</button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.8.0</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog>
+<div class=dock role=navigation aria-label="Travel"><button id=baseCamp><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3 21 11V21H15V14H9V21H3Z"/></svg><span>Home</span></button><button id=atlas><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5L9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22"/></svg><span>World map</span></button><button id=petsNav><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20Q2 17 8 12Q12 8 16 12Q22 17 19 20Q16 22 12 20Q8 22 5 20ZM3 10V8M9 6V4M15 6V4M21 10V8"/></svg><span>Animals</span></button><button id=island><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20Q12 15 22 20M12 17Q15 10 10 6M4 10Q6 4 11 6Q9 2 6 2M11 6Q16 1 19 4M11 6Q17 6 19 11"/></svg><span>My island</span></button><button id=shopNav><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L5 3H19L21 10Q18 14 15 10Q12 14 9 10Q6 14 3 10ZM5 12V21H19V12M10 21V16H14V21"/></svg><span>Shop</span></button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.8.3</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog><dialog id=saveConflict aria-labelledby=saveTitle><h2 id=saveTitle>Progress changed</h2><p>Another tab changed your save. Play is paused here so your newer progress stays safe.</p><button id=reloadSave class=gold>Reload latest save</button></dialog><dialog id=pay aria-labelledby=payTitle><small>TRAIL SHOP</small><h2 id=payTitle></h2><p id=balance></p><button id=noPay>Cancel</button><button class=gold id=yesPay disabled>Confirm</button></dialog><dialog id=cinema aria-label="Bridge crossing"><canvas id=film></canvas><div id=caption><small>✦ &nbsp; CROSSING COMPLETE &nbsp; ✦</small><strong id=sceneTitle></strong></div><button id=endFilm>Continue</button></dialog>
 <script>
 const $=id=>document.getElementById(id),wheel=$('wheel'),box=$('box'),say=s=>$('msg').textContent=s;
 const puzzles=[[["CAT","COAT","COAST"],["ACT","OAT","SAT","COT","COST","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ASCOT","SOT","ACTS","COATS"]],[["PAN","PEN","PLAN","LANE","PLANE"],["NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN"]],[["ONE","TEN","TONE","NOTES","STONE"],["SON","NET","SET","TON","TOE","NOT","NEST","SENT","NOSE","TONS","NOTE","ONES","TENS","TOES","SNOT","ONSET","NETS","SOT","EON","EONS","STENO","NOES"]],[["EAR","TEA","HEAT","TEAR","HEART"],["ART","ARE","RAT","EAT","ATE","HAT","HER","HARE","RATE","HATE","HEAR","EARTH","TAR","ERA","HART","HATER","TARE","THE"]],[["ANT","NET","LATE","PLANT","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","TEN","TEA","EAT","ATE","PAT","PET","LET","TAP","TAN","PLATE","PLEAT","NEAT","LENT","TALE","PETAL","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["SEA","ARM","TEAM","STAR","MASTER","STREAM"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","MAT","MEAT","MATE","TAME","EAST","SEAT","REST","STEM","STEAM","SMART","TEAMS","TAR","STARE","EARS","ERA","TARE","ASTER","ERAS","MARE","MART","MAST","MATES","MESA","MET","RAM","RAMS","REAM","SAME","SATE","SEAM","SEAR","SMEAR","TAMER","TEAS","TERM","TRAM","MATS","RATS","MEATS","EATS","TAMES","TEARS","MARS","ARMS","MARES","TARS","RATES"]],[["RED","END","READ","GEAR","DANGER","GARDEN"],["EAR","ARE","AGE","DEN","RAN","RAG","AND","NEAR","DEAR","DARE","DRAG","RAGE","GRADE","RANGE","ANGER","GRAND","ERA","AGED","DARN","DEAN","EARN","DREG","GANDER","GRAD","GRAN","NAG","NERD","RAD","RANG","RANGED","REND"]],[["SUN","SET","NEST","TUNE","SUNSET"],["TEN","NET","SENT","TENS","USE","NUT","TUN","SUES","TUNES","NUTS","NETS","UNSET","SUE","SETS","STUN","SUET","USES","SUNS"]],[["CUP","PET","RICE","TRIP","PRICE","PICTURE"],["CUT","PUT","TIE","RIP","TIP","ICE","CURE","PURE","TIRE","RIPE","TRUE","TRUCE","ERUPT","RUE","PIE","CITE","CREPT","CUE","CURT","CUTE","CUTIE","EPIC","IRE","PER","PERT","PIER","PIT","PRECUT","RITE","RUT","TIC","TIER","TRIPE"]],[["JOY","RUN","ONE","YOUR","ENJOY","JOURNEY"],["RYE","URN","YEN","NOR","ORE","RUE","JURY","JOE","RUNE","EON","EURO","JOEY","OUR","ROE","YORE","YOU"]],[["RAIN","BOW","AIR","BARN","BRAIN","RAINBOW"],["RAN","NOR","ROW","BOAR","ROB","RAW","WIN","NOW","OWN","BAN","WAR","BAR","IRON","BROWN","WORN","BARON","BIN","BIO","BOA","BORN","BRA","BRAN","BRAWN","BROW","ION","NAB","NIB","OAR","ORB","RIB","ROBIN","WARN","WON"]],[["STAR","ART","EAST","TREE","EATER","EASTER"],["SAT","SET","EAR","TEA","TEAR","ARE","RAT","EAT","ATE","RATE","SEA","SEAT","REST","TAR","TEASE","STARE","STEER","ERASE","SEE","EARS","EASE","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES"]],[["MAN","TIN","MINT","UNIT","MOUNT","NATION","MOUNTAIN"],["OAT","TON","NOT","ANT","TAN","MAT","NUT","TUN","AIM","OUT","MAIN","INTO","AUTO","AMOUNT","UNION","ION","AMINO","ANOINT","ANTI","ATOM","AUNT","INN","MOAN","MOAT","NOUN","NUN","OMIT","TUNA","UNTO"]],[["RAT","LINE","RAIN","GIANT","TRAIN","ANGLE","TRIANGLE"],["LANE","LEAN","TEN","NET","EAR","TEA","TEAR","ART","ARE","EAT","ATE","RATE","ANT","LATE","LET","TAN","NEAT","LENT","GEAR","AGE","RAN","RAG","NEAR","RAGE","RANGE","ANGER","TIE","TIRE","AIR","TAR","TIN","TAG","LIE","LEG","RING","TALE","REAL","GAIN","TILE","GATE","GREAT","LEARN","ALERT","TRAIL","TRIAL","TINGLE","LIT","TAIL","GIRL","LATER","ALTER","GRAIN","RATING","ALE","LEA","ELAN","ERA","TARE","ALT","ANTE","TEAL","EARN","GRAN","NAG","RANG","IRE","RITE","TIER","ANTI","AGENT","AGILE","ALIEN","ALIGN","ANGEL","ANGLER","ANTLER","EARL","EATING","ENTAIL","GAIT","GALE","GARNET","GEL","GELATIN","GENT","GET","GLARE","GLEAN","GLEN","GLINT","GNAT","GRAIL","GRANITE","GRANT","GRATE","GRIN","GRIT","INERT","INTEGRAL","INTER","IRATE","LAG","LAIR","LARGE","LIAR","LIEN","LINEAR","LINER","LINGER","LINT","LITER","NAIL","RAIL","RANT","REGAL","REIGN","REIN","RENT","RENTAL","RETAIL","RETAIN","RETINA","RIG","RILE","RINGLET","TAGLINE","TANG","TANGLE","TIGER","TINGE","TRIAGE"]],[["SEA","CAT","BAKE","BACK","STACK","TRACK","BRACKET","BRACKETS"],["ACT","SAT","CAST","CATS","SCAT","SAC","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","CAR","BAT","CART","RACE","CARE","BEAR","EARS","ASK","STEAK","BREAK","BASKET","BREAKS","BAKER","BEAST","BRAKE","CASE","TAB","BEAT","RACKET","ACTS","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ACE","ACRE","ARC","ARK","BACKER","BACKREST","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRACE","BRAT","CAB","CAKE","CASK","CASKET","CASTER","CATER","CRAB","CRATE","CREAK","CREST","RACK","RAKE","REACT","RECAST","SABER","SACK","SAKE","SCAR","SCARE","SECT","SETBACK","SKATE","SKATER","STAKE","STARK","STREAK","TACK","TAKE","TAKER","TAKES","TASK","TEAK","TRACE","TREK","RACES","CARES","CARS","TRACKS","BEARS","BAKES","BATS","CARTS","CRABS","TREKS"]],[["SUN","SIN","RISE","SURE","RINSE","NURSE","SUNRISE"],["USE","SUES","RUN","URN","RUE","RUNE","SIRE","RUIN","SUE","USES","SUNS","IRE","REIN","INSURE","ISSUE","RESIN","RISEN","RUSE","SINE","SINUS","SIR","SIREN","USER","RUNS","URNS","RUINS","SINS","RUNES"]],[["VAN","RED","TREE","TUNE","EVENT","NATURE","VENTURE","ADVENTURE"],["TEN","NET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","ANT","TAN","NEAT","END","READ","DEN","RAN","AND","NEAR","DEAR","DARE","NUT","TUN","TRUE","RUN","URN","RUE","RUNE","EATER","TAR","DUE","DEER","TURN","DATE","EVER","UNDER","TRADE","TREND","AVERT","ERA","TARE","ANTE","DARN","DEAN","EARN","NERD","RAD","REND","RUT","TEE","AUNT","TUNA","RANT","RENT","ADVENT","AVENUE","DART","DAUNT","DENT","DETER","DUET","DUNE","DUVET","EARNED","EATEN","ENDURE","ENTER","EVADE","EVE","EVEN","NEED","NERVE","NEVER","RATED","RAVE","RAVEN","REED","RUDE","TAVERN","TEEN","TEND","TENDER","TENURE","TREAD","TUNDRA","TUNER","TURNED","UNREAD","VANE","VEER","VENT","VENUE","VET","VETERAN"]],[["ART","AIR","SALT","STAR","LIGHT","RIGHT","STRAIGHT","STARLIGHT"],["SAT","RAT","HAT","RAG","TAR","TAG","TRAIL","TRIAL","HIT","SIT","LIT","HIS","GAS","LAST","TAIL","SAIL","LIST","GIRL","HAIR","SIGHT","TIGHT","START","SHIRT","STAIR","HART","ALT","RATS","TARS","GAIT","GRAIL","GRIT","LAG","LAIR","LIAR","RAIL","RIG","SIR","ALIGHT","ARTIST","ASH","GIRTH","GRITS","HAIL","HALT","HAS","HILT","ITS","LASH","RASH","RIGHTS","SIGH","SILT","SLIGHT","STAG","STARLIT","STILT","STIR","STRAIT","TART","THAT","THIRST","THIS","TIGHTS","TILT","TRAILS","TRAIT","TRASH","HAIRS","HATS","HITS"]],[["SEA","SHE","ROSE","SHARE","SHORE","HORSE","SEAHORSE"],["EAR","ARE","HER","HARE","HEAR","ORE","ERASE","SEE","SHOES","EARS","SEAS","EASE","HERE","HERO","SHOE","ERA","ERAS","SEAR","ROE","OAR","SEER","ASH","HAS","RASH","AROSE","ASHORE","EASES","HEARS","HEROES","HOARSE","HOSE","SASH","SEASHORE","SEES","SHEAR","SHEER","SOAR","SORE"]],[["SEA","ASK","FAST","BEAR","STEAK","BREAK","BASKET","FASTER","BREAKFAST"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","BAKE","BAT","EARS","FEAR","FAKE","BREAKS","BAKER","BEAST","BRAKE","FEAST","AFTER","FARE","TAB","BEAT","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ARK","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRAT","RAKE","SABER","SAKE","SKATE","SKATER","STAKE","STARK","STREAK","TAKE","TAKER","TAKES","TASK","TEAK","TREK","BEARS","BAKES","BATS","TREKS","AFAR","AREA","FAR","FAT","FATE","FEAT","FEATS","FETA","FRET","KARATE","RAFT","SAFE"]],[["OWL","FLOW","SNOW","WOLF","SELF","SLOW","LOWER","FLOWER","SUNFLOWER"],["ONE","SON","NOSE","ONES","SUN","USE","RUN","URN","NOR","ORE","RUE","RUNE","ROW","NOW","OWN","WORN","SURE","NURSE","SUE","ROSE","RULE","FLOWS","LURE","EON","EONS","NOES","EURO","OUR","ROE","WON","RUSE","USER","RUNS","URNS","SORE","ELF","FERN","FEW","FLEW","FLOUR","FLOWN","FLU","FOE","FOR","FORE","FOUL","FOUR","FOWL","FROWN","FUEL","FUN","FUR","FUSE","LENS","LONE","LORE","LOSE","LOW","NEW","NEWS","OURSELF","OWE","OWNER","ROLE","SEW","SEWN","SNORE","SOLE","SOUL","SOUR","SOW","SURF","SWORE","SWORN","WOE","WORE","WORSE","WORSEN","WREN","FLOWERS","OWLS","RUNES"]],[["BIRD","BLUE","RIDE","RULE","BUILD","BRIDE","BLUER","BLUEBIRD"],["RED","RUE","LIE","DUE","LURE","IRE","RIB","RILE","RUDE","BED","BIB","BID","BLUR","BLURB","BRED","BRIBE","BRIDLE","BRIE","BUD","BUILDER","BULB","BURIED","DELI","DIE","DIRE","DRIBBLE","DUEL","IDLE","LED","LID","LIED","LUBE","REBUILD","RID","RUB","RUBBLE","RULED"]],[["STAR","FISH","FAST","HAIR","SHIRT","SHAFT","STAIR","STARFISH"],["SAT","ART","RAT","HAT","AIR","TAR","HIT","SIT","HIS","HART","RATS","TARS","SIR","ASH","HAS","ITS","RASH","STIR","THIS","TRASH","SASH","FAR","FAT","RAFT","FAIR","FAIRS","FAITH","FIR","FIRST","FIST","FIT","FITS","HISS","RIFT","SHIFT","SIFT","SITS","STASH","STARS","HAIRS","HATS","HITS"]],[["FIRE","LIFE","RIFE","FLIES","FILES","FIRES","REELS","RIFLE","FIREFLIES"],["LIE","RISE","SIRE","SEE","SELF","IRE","SEER","RILE","SIR","ELF","FIR","EEL","ELSE","FEE","FEEL","FILE","FLEE","FLIER","FREE","FRIES","IRIS","ISLE","LIES","REEF","REEL","RELIEF","RIFF","SELFIE"]],[["WIND","MIST","TWIN","TOWN","STORM","SWORD","MINOR","SIT","DOWN","WINDSTORM"],["SON","TON","NOT","TONS","SNOT","NOR","ROW","WIN","NOW","OWN","IRON","WORN","TIN","MINT","INTO","SIN","SNOW","SORT","SOT","ION","WON","OMIT","SIR","ITS","STIR","SOW","SWORN","RID","DIM","DIRT","DORM","DOT","DROWN","INTRO","MID","MIDST","MIND","MOIST","MOST","MOW","NOD","NORM","RIM","RIND","RIOT","ROD","ROT","STOW","SWIM","TORN","TOW","TRIM","TRIO","TWO","WINDS","WISDOM","WIT","WITS","WORD","WORM","WORST","WRIST","WORDS","WORMS"]],[["RAIN","DROP","ROAD","PAIN","POND","RADIO","APRON","DRAIN","RAINDROP"],["PAN","NAP","RAN","AND","RIP","NOR","AIR","IRON","PIN","DARN","RAD","ION","OAR","RID","NOD","RIND","ROD","ADORN","AID","AIRDROP","ARID","DIP","DRIP","NIP","PAD","PAID","PAIR","PARDON","PIANO","POD","PRIOR","RAID","RAP","RAPID","ROAR"]],[["SNOW","LAKE","WAKE","WOLF","FLAKE","FALSE","FLOWS","FLAKES","SNOWFLAKE"],["LANE","LEAN","ONE","SON","NOSE","ONES","SEA","NOW","OWN","ASK","FAKE","OWL","FLOW","SELF","SLOW","LOAN","ALE","LEA","LEANS","ELAN","EON","EONS","NOES","WON","SAKE","SAFE","ELF","FEW","FLEW","FLOWN","FOE","FOWL","LENS","LONE","LOSE","LOW","NEW","NEWS","OWE","SEW","SEWN","SOLE","SOW","WOE","OWLS","ALOE","ALONE","ALSO","ANEW","ANKLE","AWE","AWOKE","ELK","FAN","FAWN","FLANK","FLASK","FLAW","FLEA","FOAL","FOLK","KALE","KNEW","KNOW","LAW","LAWN","LEAF","LEAK","LOAF","OAK","SALE","SALON","SANE","SANK","SAW","SEAL","SNAKE","SNEAK","SOAK","SOFA","SWAN","WALK","WAS","WEAK","WOKE"]],[["MOON","LION","LONG","THIN","LIGHT","NIGHT","MONTH","MOTION","MOONLIGHT"],["TON","NOT","TIN","MINT","INTO","HIT","LIT","ION","OMIT","GLINT","LINT","HILT","GLOOM","GOT","HIM","HINT","HOG","HOOT","HOT","IGLOO","LIMO","LOG","LOGO","LOOM","LOOT","LOT","LOTION","MIGHT","MOO","MOONLIT","MOTH","OIL","ONTO","THING","TOO","TOOL"]],[["SHIP","SPACE","CASE","CASH","PASS","CHASE","SPICE","SHAPE","SPACESHIP"],["SAC","APE","PEA","SEA","ICE","HIS","SHE","SEAS","PIPE","PIE","EPIC","ACE","ASH","HAS","SASH","HISS","ACHE","ACHES","APP","CAP","CAPE","CAPS","CHEAP","CHESS","CHIP","EACH","HEAP","HIP","PACE","PEACH","PHASE","SAP","SIP","SPA","CHIPS","CASES","SHIPS"]],[["SAND","LAND","LEAD","DEAL","LANE","CLEAN","DANCE","SCALE","PLANE","LANDSCAPE"],["SAC","PAN","PEN","PLAN","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","SEA","END","DEN","AND","SPACE","CASE","ALE","ALP","LEA","NAPE","PENAL","PLEA","LEANS","ELAN","DEAN","ACE","LENS","LED","PAD","SALE","SANE","SEAL","CAP","CAPE","CAPS","PACE","SAP","SPA","ACNE","ADS","ASCEND","ASPEN","CAN","CANAL","CANDLE","CANE","CLAN","CLAP","CLASP","DALE","DECAL","LACE","LACES","LAD","LANCE","LANDS","LAPS","LAPSE","LEND","PALACE","PANDA","PECAN","PEDAL","PENS","PLACE","PLACED","PLACES","PLEAD","SAD","SALAD","SANDAL","SCAN","SCANDAL","SEND","SLAP","SLED","SNAP","SPADE","SPAN","SPEND"]],[["ROCK","STAR","COST","SORT","COAT","CART","TRACK","STACK","STOCK","ROCKSTAR"],["CAT","COAST","ACT","OAT","SAT","COT","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ART","RAT","TAR","CAR","ASK","ASCOT","SOT","ACTS","COATS","RATS","TARS","OAR","ARC","ARK","CASK","RACK","SACK","SCAR","STARK","TACK","TASK","CARS","TRACKS","CARTS","SOAR","ROT","ROAR","OAK","SOAK","ACTOR","CARROT","CORK","CROAK","ROAST","SOCK","STORK","ROCKS"]],[["BOAT","LIFE","LATE","TAIL","BITE","TABLE","FABLE","FLOAT","LIFEBOAT"],["OAT","TOE","TEA","EAT","ATE","LET","TIE","LIE","TALE","TILE","BAT","LIT","LEFT","TAB","BEAT","ALE","LEA","ALT","TEAL","BIO","BOA","BET","FAT","FATE","FEAT","FETA","ELF","FOE","FIT","FILE","ALOE","FLEA","FOAL","LEAF","LOAF","LOT","OIL","ABLE","ALOFT","BAIT","BELT","BIT","BOIL","BOLT","FAIL","FELT","FLAT","FOIL","LAB","LIFT","LOBE","LOFT"]],[["BEE","BONE","BEEN","OBEY","HONE","EYE","HONEY","HONEYBEE"],["ONE","YEN","EON","BOY","BYE","EBONY","HEN","HEY"]],[["DRAG","GOLD","FOLD","ROAD","FROG","LADY","ANGRY","DRAGON","DRAGONFLY"],["RAN","RAG","AND","GRAND","NOR","LONG","LAND","LOAD","LOAN","RAY","DARN","GRAD","GRAN","NAG","RAD","RANG","OAR","LAG","FAR","FOR","NOD","ROD","ADORN","FAN","FOAL","LOAF","LOG","LAD","AGO","ALONG","ANY","DAY","DOG","DRY","FANG","FLAG","FLY","FOG","FOND","FRAY","FRY","GLAD","GLORY","GOAL","GOLF","GRAY","GROAN","LAY","LORD","OLD","ONLY","ORGAN","ROYAL","YARD","YARN","YOGA"]],[["TRUE","LURE","LEFT","FLUTE","BRUTE","BUTTER","FLYER","BUTTERFLY"],["LET","RYE","RUE","BLUE","RULE","BLUER","RUT","BET","FRET","ELF","FLU","FUEL","FUR","BLUR","LUBE","RUB","BELT","FELT","BYE","FLY","FRY","BURY","BUT","BUTLER","BUY","BUYER","BYTE","FLUTTER","FURY","LEFTY","LUTE","RELY","RUBY","TRULY","TRY","TUB","TUBE","TURF","TURTLE","UTTER","YET"]],[["PINE","PEEL","PIPE","LANE","APPLE","PLAIN","PANEL","ALPINE","PINEAPPLE"],["PAN","PEN","PLAN","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","LINE","LIE","PAIN","PIE","PIN","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN","ALIEN","LIEN","NAIL","EEL","NIP","APP","LIP","PAIL","PEEP","PILE"]],[["TALL","FARE","FELL","WATER","AFTER","LATER","ALERT","ALTER","FALL","WATERFALL"],["EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","LATE","LET","RAW","WAR","TAR","TALE","REAL","FEAR","LEFT","ALE","LEA","ERA","TARE","ALT","TEAL","EARL","AFAR","AREA","FAR","FAT","FATE","FEAT","FETA","FRET","RAFT","ELF","FEW","FLEW","AWE","FLAW","FLEA","LAW","LEAF","FELT","FLAT","ALL","ALTAR","AWARE","FALTER","FATAL","FLARE","FLATWARE","TELL","WAFER","WALL","WALLET","WEAR","WELL","WET"]],[["STAR","DUST","RUST","START","STRUT","TRUST","STATUS","STARDUST"],["SAT","ART","RAT","TAR","RATS","TARS","RAD","RUT","DART","TART","STARS","ADS","SAD","STUD","SUDS","TAUT","TRUSTS"]],[["TREE","REST","EARS","TRUE","RATE","TEAR","EATER","TEASE","EASTER","TREASURE"],["SAT","SET","EAR","TEA","ART","ARE","RAT","EAT","ATE","SEA","STAR","EAST","SEAT","USE","RUE","TAR","STARE","STEER","ERASE","SURE","SUE","SEE","EASE","RUST","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","SUET","RUT","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES","RUSE","USER","ARREST","ERASER","RARE","REAR","REUSE"]],[["LAND","ROAD","LOAD","LOAN","GOLD","BOND","BRAND","GRAND","DRAGON","LONGBOARD"],["RAN","RAG","AND","DRAG","NOR","BARN","BOAR","ROB","BAN","BAR","LONG","DARN","GRAD","GRAN","NAG","RAD","RANG","BARON","BOA","BORN","BRA","BRAN","NAB","OAR","ORB","LAG","NOD","ROD","ADORN","LOG","LOGO","LAD","LAB","AGO","ALONG","DOG","GLAD","GOAL","GROAN","LORD","OLD","ORGAN","BAD","BAG","BALD","BAND","BANG","BLAND","BLOG","BLOOD","BOARD","BOLD","BOON","BRAG","BROAD","BROOD","DOOR","DROOL","GOOD","GRAB","LABOR","LAGOON"]],[["SAIL","FISH","HALF","LASH","FAIL","FLASH","SAILFISH"],[]],[["COAT","LINE","TAIL","TALE","COIN","STONE","SCALE","COASTLINE"],[]],[["SHIP","CHIP","RISK","WIRE","CREW","WISH","PRICE","SHIPWRECK"],[]],[["SAND","SEAL","TIDE","LAND","LEAN","STAND","ISLAND","TIDELANDS"],[]],[["SNOW","FALL","LOAN","FLOW","SLOW","LAWN","SWAN","SNOWFALL"],[]],[["RING","STAR","SING","NAIL","RAIL","TRAIL","GIANT","STARLING"],[]],[["FIRE","SIDE","RIDE","DEER","SEED","RISE","FRIED","DESIRE","FIRESIDE"],[]],[["MOON","BEAM","BONE","NAME","MEAN","BOOM","MOAN","BANE","MOONBEAM"],[]]],dailyPool=[[["BAT","TAB","TEA","BEAT","TABLE"],["EAT","ATE","LATE","LET","TALE","ALE","LEA","ALT","TEAL","BET","ABLE","BELT","LAB"]],[["SUN","RAY","RUN","RAYS","SUNRAY"],["RAN","URN","RUNS","URNS","ANY","YARN","SAY"]],[["EAT","TEA","LATE","TALE","LEAN","PETAL","PLATE","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","PANEL","TEN","NET","ATE","ANT","PLANT","PAT","PET","LET","TAP","TAN","PLEAT","NEAT","LENT","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["ICE","PIE","SPICE","PRICE","PRECISE"],["RICE","RIP","RIPE","RISE","SIRE","SEE","EPIC","IRE","PER","PIER","SEER","SIR","SIP","CREEP","CREPE","CRIES","CRISP","PEER","PIECE","PIERCE","RECIPE","SEEP","SPIRE","SPREE"]],[["PIN","PEN","PINE","SPIN","SPINE","SNIPE"],["SIN","PIE","SINE","NIP","SIP","PENS","PINES","SNIP"]],[["AIR","RAIN","TRAIN","GRAIN","RATING"],["ART","RAT","ANT","TAN","RAN","RAG","TAR","TIN","GIANT","TAG","RING","GAIN","GRAN","NAG","RANG","ANTI","GAIT","GNAT","GRANT","GRIN","GRIT","RANT","RIG","TANG"]],[["RED","RIDE","RIVER","DRIVER"],["IRE","DIE","DIRE","RID","DIVE","DIVER","DRIVE","RIDER"]],[["CAT","CAR","CART","TRACK","RACKET"],["ACT","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","TAR","RACE","CARE","ERA","TARE","ACE","ACRE","ARC","ARK","CAKE","CATER","CRATE","CREAK","RACK","RAKE","REACT","TACK","TAKE","TAKER","TEAK","TRACE","TREK"]]],areas=["Pine Valley","Amber Falls","Frost Peak","Twilight Ridge","Moonlit Pass","Honeywood","Glacier Lake","Coral Cliffs","Orchid Hills","Aurora Reach","Beacon Bay","Starlit Grove"];
@@ -128,16 +195,40 @@ function save(){
  if(localStorage.wordbound02!==lastSave){conflict=true;throw Error()}
  const next=JSON.stringify(state);
  if(next!==lastSave){localStorage.wordbound02=next;lastSave=next}
- }catch{local=false;$('saveWarning').hidden=false;$('saveWarning').textContent=conflict?'Save changed in another tab. Reload before continuing.':'Saving unavailable. Download a backup from ☰.'}
+ }catch{local=false;showSaveIssue()}
 }
+function showSaveIssue(){
+ let banner=$('saveWarning');banner.hidden=false
+ banner.textContent=conflict?'Progress changed in another tab. Reload to use the latest save.':'Saving unavailable. Purchases paused. Back up via the menu.'
+ if(conflict&&typeof document.createElement==='function'){
+  let d=$('saveConflict')
+  if(!d.open&&d.showModal)d.showModal()
+ }
+}
+function currentSave(){
+ if(conflict)return false
+ if(!local)return false
+ try{if(localStorage.wordbound02===lastSave)return true;conflict=true}catch{}
+ local=false;showSaveIssue();return false
+}
+window.addEventListener('storage',e=>{if(e.key===null||e.key==='wordbound02')currentSave()})
+window.addEventListener('focus',()=>currentSave())
+for(const type of ['click','keydown','pointerdown','pointerup']) document.addEventListener(type,e=>{
+ if(e.target.id==='reloadSave')return
+ if(local)currentSave()
+ if(conflict){e.stopImmediatePropagation();e.preventDefault();showSaveIssue()}
+},true)
+$('saveConflict').oncancel=e=>e.preventDefault()
+$('reloadSave').onclick=()=>location.reload()
+
 state.owned??=[0,3];state.fox??=0;state.bridge??=3;state.music??=true;
 const goods=[
 ['Ember',0,'#ff923e','#c45121','#e03731','#fff1cf'],
-['Snowdrop',25,'#f6fbff','#94b6db','#3273ca','#c7f0ff'],
-['Moonberry',80,'#aa88ef','#594a9d','#5ef1cb','#ffe2ef'],
+['Snowdrop',100,'#f6fbff','#94b6db','#3273ca','#c7f0ff'],
+['Moonberry',250,'#aa88ef','#594a9d','#5ef1cb','#ffe2ef'],
 ['Cedar',0,'#583438','#c67a3f','#ffcf78','#814727'],
-['Sea glass',40,'#104764','#29b6b6','#aeffeb','#3886a6'],
-['Sunstone',100,'#8e4a25','#f29c32','#fff697','#fbd14d']];
+['Sea glass',250,'#104764','#29b6b6','#aeffeb','#3886a6'],
+['Sunstone',500,'#8e4a25','#f29c32','#fff697','#fbd14d']];
 function board(ctx,x,y,w,id){
 let [,,base,mid,top,trim]=goods[id];x=Math.round(x);y=Math.round(y);w=Math.ceil(w);
 function r(a,b,d,f,h){ctx.fillStyle=a;ctx.fillRect(b,d,f,h)}
@@ -171,9 +262,9 @@ const animals=[
  '      oo  oo','      owo owo','      owo owo','       oo oo','       oooooo','      oooooko','     oooooooow',' oo oooodaaao',' oooowoodooo','   oowwdoooo','   doooo  ooo']],
  ['Wolf','Frost',0,'#839fbf #384868 #e3f6ff #55e6ff',[
  '       d   d','       od odd','      doooooo','     ddoodoakk','     dooowwwwwk','    ddowwwwww','   ddoooooww','  dooooooow',' doodowwwwd','ww  do   do','    ww    ww'],4],
- ['Tiger','Blaze',140,'#ff962a #41283a #fff4c7 #95ff86',[
+ ['Tiger','Blaze',350,'#ff962a #41283a #fff4c7 #95ff86',[
  '         dd dd',' d       oodoo',' od     dododo','  oo    oooakow','   dooododowwwwk','   oododooowww','   dodoodooww','   oodooooow','   doowwwdo','   oo    oo','   ww    ww']],
- ['Bear','Kodiak',95,'#a56340 #59313b #ffcc80 #ffcf4b',[
+ ['Bear','Kodiak',200,'#a56340 #59313b #ffcc80 #ffcf4b',[
  '        dd  dd','       doodoood','     doooooooo','   dooooooooko','  dooooooodowwwk','  dooooooodwww','  dooooooood','  ddoooooodd','  oddddddood','  doo    doo','  ddd    ddd']],
  ['Dragon','Jade',0,'#32c4ab #126079 #a0fdcc #ffcb50',[
  '    d    a  a','   dod   oaaoo','   dood dooooo','   dowodddoakoo',' a dowwooowwwwk',' o ddowdoowww','  oodddooow','   ooooooww','   doowwwo','    do   do','    aa   aa'],12]
@@ -183,20 +274,20 @@ const ownsPet=(i,s=state)=>!!animals[i]&&(animals[i][5]?winsFor(s)>=animals[i][5
 function validPets(s){
  return (s.pets===undefined||Array.isArray(s.pets)&&s.pets.every(i=>Number.isInteger(i)&&animals[i]?.[2]>0)&&new Set(s.pets).size===s.pets.length)&&(s.pet===undefined||Number.isInteger(s.pet)&&ownsPet(s.pet,s))
 }
-const newTraveler=lastSave===undefined
+const newTraveler=lastSave===undefined||state.starterPending===true;if(lastSave===undefined)state.starterPending=true;
 if(!validPets(state)){local=false;state.pet=0;state.pets=[]}
 if(lastSave&&local&&state.pet===undefined){
  try{if(!localStorage.wordboundBefore08)localStorage.wordboundBefore08=lastSave}catch{}
 }
 function equipPet(i,buy=false){
- if(!Number.isInteger(i)||!animals[i]||conflict)return false
+ if(!Number.isInteger(i)||!animals[i]||conflict||buy&&!currentSave())return false
  const original={pet:state.pet,pets:state.pets,coins:state.coins},wasLocal=local
  let price=animals[i][2]
  if(!ownsPet(i)){
  if(!buy||!price||state.coins<price||!local)return false
  state.pets=[...(state.pets||[]),i];state.coins-=price
  }
- state.pet=i;update();if(wasLocal&&!local){Object.assign(state,original);update();closePanel();say("Could not save. Reload before changing companions.");return false}return true
+ state.pet=i;delete state.starterPending;update();if(wasLocal&&!local){Object.assign(state,original);update();closePanel();say("Could not save. Reload before changing companions.");return false}return true
 }
 function traveler(ctx,x,y,t,move,id=state.pet??0){
  x=Math.round(x);y=Math.round(y)
@@ -245,16 +336,31 @@ function petShop(id=state.pet??0,starter=false){
  box.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>petShop(+b.dataset.pet,starter))
  $('takePet').onclick=()=>{
  if(previewPet!==id)return
- if(!owned&&price&&!goal&&state.coins>=price&&$('takePet').textContent!=='Confirm · '+price+' coins'){$('takePet').textContent='Confirm · '+price+' coins';return}
+ if(!owned){if(!goal&&price)confirmBuy(species,price,()=>{if(equipPet(id,true)){closePanel();say(species+' equipped')}});return}
  if(equipPet(id,!owned)){closePanel();say(species+' equipped'+(local?'':' for this session'))}
  }
  $('toGear').onclick=shop;$('petClose').onclick=closePanel;petScene(1)
 }
-
+let payTimer
+function confirmBuy(name,price,commit){
+ if(!currentSave()||state.coins<price||$('pay').open)return
+ const dlg=$('pay'),yes=$('yesPay')
+ $('payTitle').textContent='Buy '+name+'?'
+ $('balance').textContent=state.coins+' coins → '+(state.coins-price)+' remaining. Equips immediately.'
+ yes.textContent='Spend '+price+' coins';yes.disabled=true
+ clearTimeout(payTimer)
+ dlg.showModal();$('noPay').focus()
+ payTimer=setTimeout(()=>{yes.disabled=false},550)
+ $('noPay').onclick=()=>dlg.close()
+ yes.onclick=e=>{
+ if(yes.disabled||!dlg.open||e.detail>1||!currentSave()||state.coins<price)return
+ yes.disabled=true;dlg.close();commit()
+ }
+}
 function purchase(i){
-const item=goods[i],kind=i<3?'fox':'bridge';
+if(!currentSave()||!goods[i])return false;const previous={owned:state.owned.slice(),pet:state.pet,coins:state.coins,fox:state.fox,bridge:state.bridge};const item=goods[i],kind=i<3?'fox':'bridge';
 if(!state.owned.includes(i)){if(state.coins<item[1])return false;state.coins-=item[1];state.owned.push(i)}
-state[kind]=i;if(i<3)state.pet=0;update();return true
+state[kind]=i;if(i<3)state.pet=0;update();if(!local){Object.assign(state,previous);update();return false}return true
 }
 const guide=$('guide'),guideKey='wordbound.guides.v1';
 let seen={},topic='',step=0,fromIndex=false;
@@ -263,26 +369,26 @@ const topics={
 welcome:['Getting started',[
 ['Welcome to Wordbound','Every letter builds one block. Fill all the word slots to get your companion across the river. Take your time. There’s no timer.','bridge'],
 ['Connect the letters','Swipe across <strong>C, A, T</strong> and lift your finger, or tap the letters and press <strong>Submit</strong>. Use each tile once per word. The center button mixes the letters.','cat'],
-['Earn coins and hints','Words outside the slots earn <strong>5 coins</strong> each, once per round. Tap a gold <strong>Secret word</strong> badge for a clue. Solving it also earns a free hint. Hints reveal one letter and use free hints first, then 10 coins.','coins'],
+['Earn coins and hints','Words outside the slots earn <strong>5 coins</strong> each, once per round. Tap a gold <strong>Secret word</strong> badge for a clue. Solving it also earns a free hint. Each crossing gives one free letter, plus one daily hint shared across crossings. Secret hints come next, then 10 coins per letter. Replays don’t refill hints.','coins'],
 ['Find your way','Use <strong>☰</strong> for levels and the daily puzzle. Below the letters, <strong>World map</strong> shows events and <strong>My island</strong> holds your decorations. Tap <strong>How to play</strong> to revisit any guide.','map']
 ]],
 island:['My island',[
 ['Make this island yours','Pick <strong>Pine</strong>, <strong>Wildflowers</strong> or <strong>Cottage</strong> below the island, then tap a <strong>+</strong> plot. All three are free. You have 15 plots and can use a decoration more than once.','isle'],
 ['Move or replace a decoration','Tap an occupied plot with a new item selected to replace it. To move an item, choose <strong>Remove</strong>, tap its old plot, then place it again elsewhere. You keep every unlocked item.','place'],
-['Grow your collection','Complete all four crossings in a world to make it eligible for events. Open <strong>World map</strong> when a star appears and finish all three expert bridges before time runs out. Skipped rounds still need to be solved.','map'],
+['Grow your collection','Complete all four crossings in a world to make it eligible for events. Open <strong>World map</strong> when a star appears and finish all three expert bridges before time runs out.','map'],
 ['Use your rewards','New decorations appear beside your starter items. Choose an effect under <strong>Sky & weather</strong>, or select <strong>Clear</strong> to turn it off. <strong>Collection</strong> shows where to earn each reward.','snow']
 ]],
 map:['World map',[
-['Choose a crossing','Pick a world on the map, then a numbered level below it. Green means complete. A gold outline means skipped. Use <strong>Daily</strong> for a separate puzzle.','map'],
+['Choose a crossing','Pick a world on the map, then a numbered level below it. Green means complete. Use <strong>Daily</strong> for a separate puzzle.','map'],
 ['Return for an event','A star marks an event in a completed world. Select its gold banner. You have 48 hours to finish three expert bridges for a permanent island reward. Progress saves between visits.','snow'],
-['Try an event now','For this playtest, select any world and tap <strong>Trigger Event</strong> when no event is active. Try <strong>Frost Peak</strong> for snowfall. Only one event runs at a time.','isle']
+
 ]],
 event:['Expert crossings',[
-['One event, three bridges','Pick any unfinished bridge. Use words of <strong>four letters or more</strong> and earn triple coins. Two bridges also have optional secrets. Skipping returns you to the event list.','bridge'],
+['One event, three bridges','Pick any unfinished bridge. Use words of <strong>four letters or more</strong> and earn triple coins. Two bridges also have optional secrets. Use the menu to return to the event list.','bridge'],
 ['Bring your prize home','Finish all three before the event ends. Open <strong>My island</strong> and choose your new decoration or weather effect. You keep the reward after the event ends.','snow']
 ]],
 shop:['Trail shop',[
-['Dress up your crossing','Tap the portrait by the river to choose a companion. Four are free. Win campaign bridges to unlock Wolf and Dragon, or spend coins on Bear and Tiger. Choosing a fox coat switches you back to Fox. <strong>Buy</strong> equips an item immediately. Tap <strong>Equip</strong> to change back for free. Looks don’t affect puzzle difficulty.','coins'],
+['Dress up your crossing','Tap the portrait by the river to choose a companion. Four are free. Win campaign bridges to unlock Wolf and Dragon, or spend coins on Bear and Tiger. Choosing a fox coat switches you back to Fox. Check the price, then confirm to buy and equip. Tap <strong>Equip</strong> to change back for free. Looks don’t affect puzzle difficulty.','coins'],
 ['Looking for island items?','Win them through <strong>World map</strong> events. Open <strong>My island</strong> and tap <strong>Collection</strong> to see which world awards each item.','isle']
 ]]};
 function guideArt(kind){
@@ -330,56 +436,177 @@ guide.innerHTML='<small>WORDBOUND</small><h2 id=guideTitle>How to play</h2>'+Obj
 guide.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{topic=b.dataset.guide;step=0;drawGuide()});$('gClose').onclick=dismissGuide
 }else{
 let [name,pages]=topics[topic], [title,copy,art]=pages[step],end=step===pages.length-1;
-guide.innerHTML='<div class=gTop><small>'+name+'</small><span>'+(step+1)+' / '+pages.length+'</span></div><canvas id=sceneGuide aria-hidden=true width=208 height=80></canvas><h2 id=guideTitle>'+title+'</h2><p>'+copy+'</p><div class=gActions><button id=gLeft>'+(step?'Back':fromIndex?'Guides':'Skip tour')+'</button><button id=gRight class=gold>'+(end?(fromIndex?'All guides':topic==='welcome'?'Play':'Got it'):'Next')+'</button></div>'+(step&&!fromIndex&&!end?'<button id=gSkip>Skip tour</button>':'');
+guide.innerHTML='<div class=gTop><small>'+name+'</small><span>'+(step+1)+' / '+pages.length+'</span></div><canvas id=sceneGuide aria-hidden=true width=208 height=80></canvas><h2 id=guideTitle>'+title+'</h2><p>'+copy+'</p><div class=gActions><button id=gLeft>'+(step?'Back':fromIndex?'Guides':'Close tour')+'</button><button id=gRight class=gold>'+(end?(fromIndex?'All guides':topic==='welcome'?'Play':'Got it'):'Next')+'</button></div>'+(step&&!fromIndex&&!end?'<button id=closeTour>Close tour</button>':'');
 guideArt(art);
 $('gLeft').onclick=()=>{if(step)step--;else if(fromIndex)topic='';else return dismissGuide();drawGuide()};
 $('gRight').onclick=()=>{if(!end)step++;else if(fromIndex)topic='';else return dismissGuide();drawGuide()};
-if(step&&!fromIndex&&!end)$('gSkip').onclick=dismissGuide
+if(step&&!fromIndex&&!end)$('closeTour').onclick=dismissGuide
 }
 guide.scrollTop=0;
 }
 $('how').onclick=()=>openGuide('',true);
 
 function shop(){displayMode="";
-box.innerHTML='<h2>Trail shop</h2><p><i></i> '+state.coins+' coins · Keep every look you buy</p><button id=companions class=gold>Choose companion</button>'+goods.map(([name,price],i)=>{
+box.innerHTML='<h2>Trail shop</h2><p><i></i> '+state.coins+' coins · Keep every look you buy</p><button id=songs>♫ &nbsp; Trail music · '+state.songs.length+' / 12</button><button id=companions class=gold>Choose companion</button>'+goods.map(([name,price],i)=>{
 let owned=state.owned.includes(i),active=(!state.pet&&state.fox===i)||state.bridge===i;
-return (i===0?'<h3>Fox coats</h3>':i===3?'<h3>Bridge styles</h3>':'')+'<div class=item><canvas width=36 height=24 id=item'+i+'></canvas>'+name+'<button data-buy="'+i+'" '+(active||!owned&&price>state.coins?'disabled':'')+' class="'+(owned?'':'gold')+'">'+(active?'Equipped':owned?'Equip':'Buy '+price)+'</button></div>'
+return (i===0?'<h3>Fox coats</h3>':i===3?'<h3>Bridge styles</h3>':'')+'<div class=item><canvas width=36 height=24 id=item'+i+'></canvas>'+name+'<button data-buy="'+i+'" '+(active||!local||!owned&&price>state.coins?'disabled':'')+' class="'+(owned?'':'gold')+'">'+(active?'Equipped':owned?'Equip':'Buy '+price)+'</button></div>'
 }).join('')+'<p>Cosmetics only · Switch owned styles for free</p><button id=back>Back to game</button>';
+$('songs').onclick=()=>{box.scrollTop=0;musicRoom()};
+
+
+
+
+
+
+
 $('companions').onclick=()=>petShop();goods.forEach((a,i)=>{let ctx=$('item'+i).getContext('2d');if(i<3)drawFox(ctx,17,22,i,1,false);else for(let j=0;j<4;j++)board(ctx,j*9,8,9,i)});
-box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{purchase(+b.dataset.buy);shop()});
+box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let i=+b.dataset.buy,apply=()=>{purchase(i);shop()};if(state.owned.includes(i))apply();else confirmBuy(goods[i][0],goods[i][1],apply)});
 $('back').onclick=()=>box.close();if(!box.open)box.showModal()
 }
 $('petShortcut').onclick=()=>{if(!locked)petShop()};$('cash').onclick=()=>{if(!locked){shop();firstGuide('shop')}};
-let ac,master,clock,beat=0,nextTime;
-function tone(note,start,length,level){
-let osc=ac.createOscillator(),gain=ac.createGain();osc.frequency.value=440*2**((note-69)/12);
-gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+Math.min(.95,length*.18));gain.gain.exponentialRampToValueAtTime(.00005,start+length);
-osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+length+.02)
+// Regional scores: title, tonic, tempo, pulses per bar, scale, progression, lead phrases, voice.
+const scores=[
+ ['Pine & Dew',50,78,8,0,'03514253','246-4-10|13-5-432|4201-3-5|324-10--',0],
+ ['Amber Cascade',48,96,6,0,'35040253','6542-3|412-02|54-321|202-1-',1],
+ ['Snow Lanterns',52,68,8,1,'05230145','4--72-35|6-4-2--1|2-0--24-|1-30----',2],
+ ['Violet Dusk',45,84,6,1,'03562540','024-6-|5-3-21|42-035|1--42-',3],
+ ['Lunar Drift',47,62,8,2,'06235040','7-6-2--3|04-5--31|2--46-5-|4-210---',2],
+ ['Honeycomb Waltz',53,102,6,0,'04135430','204-52|1-34-6|5-2413|42-0--',1],
+ ['Beneath the Ice',49,72,8,2,'03160524','0-3--6-7|5--2-31-|3-5-42-0|1--20---',0],
+ ['Saltwater Sun',51,106,8,3,'06431043','4-23-570|2-4-32-1|3-65-4-2|024-1-0-',1],
+ ['Orchid Rain',46,86,6,2,'25301453','34-651|20-4-2|153-64|2-03--',3],
+ ['Northern Veil',48,66,8,1,'05632430','2---475-|62-3--40|1-3--657|5--42-0-',2],
+ ['Harbor Lights',50,92,6,3,'40263140','54-241|3-02-5|62-453|1-420-',0],
+ ['Stardust Canopy',44,76,8,2,'03651240','047-65-2|3--147-5|64--23-1|42-01-0-',3]
+]
+const modes=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,2,3,5,7,9,10],[0,2,4,5,7,9,10]]
+const songPrice=100
+function validSongs(s){
+ const a=s.songs===undefined?[]:s.songs
+ return Array.isArray(a)&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<12&&[0,1,2,3].every(k=>s.games?.[i*4+k]?.won===true))&&(s.song===undefined||s.song===-1||a.includes(s.song))
+}
+if(!validSongs(state)){state.song=-1;state.songs=[]}
+state.songs??=[];state.song??=-1
+let ac,master,clock,beat=0,nextTime,playing=-1,regionTrack=0
+function selectedTrack(){return state.song===-1?regionTrack:state.song}
+function tone(note,start,length,level,type='sine',attack=.02){
+ const osc=ac.createOscillator(),gain=ac.createGain()
+ osc.type=type;osc.frequency.value=440*2**((note-69)/12)
+ gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+attack);gain.gain.exponentialRampToValueAtTime(.00003,start+length)
+ osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+length+.02)
 }
 function schedule(){
-let chords=[[50,57,64,66],[47,54,62,69],[43,50,59,66],[45,52,62,64],[42,49,57,64],[43,50,59,62],[40,47,55,62],[45,52,59,64]];
-while(nextTime<ac.currentTime+.45){
-let chord=chords[Math.floor(beat/8)%8],p=beat%8;
-if(!p)chord.forEach((v,i)=>tone(v,nextTime+i*.14,9,.064-i*.006));
-if([1,4,6].includes(p)&&Math.random()>.21){
-let v=chord[1+Math.floor(Math.random()*3)]+12;tone(v,nextTime,3.75,.046);tone(v+12,nextTime,1.6,.006)}
-nextTime+=.94;beat++
-}}
-function soundtrack(){
-$('music').classList.toggle('off',!state.music);
-$('music').title=state.music?'Mute music':'Play music';
-if(!state.music||document.hidden){if(master){master.gain.setTargetAtTime(0,ac.currentTime,.09);clearInterval(clock);clock=null}return}
-try{
-if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
-if(ac.state==='suspended')ac.resume();
-if(!clock){master.gain.setTargetAtTime(.32,ac.currentTime,.4);nextTime=ac.currentTime+.05;beat=0;schedule();clock=setInterval(schedule,200)}
-}catch{say('Music unavailable in this browser')}
+ if(playing<0)return
+ const [,root,bpm,meter,mode,bass,line,voice]=scores[playing],step=30/bpm
+ const pitch=d=>root+modes[mode][d%7]+12*Math.floor(d/7)
+ if(nextTime<ac.currentTime-.2)nextTime=ac.currentTime+.03
+ while(nextTime<ac.currentTime+.32){
+  const bar=Math.floor(beat/meter)%32,p=beat%meter,d=+bass[bar%8],t=nextTime
+  if(!p){
+   tone(pitch(d)-12,t,step*meter*1.13,.14,'sine',.08)
+   ;[0,2,4].forEach((k,j)=>tone(pitch(d+k),t+.065*j,step*meter*1.55,.07,'sine',.32))
+  }
+  if(p%2===1&&bar%4!==3){
+   let m=pitch(d+[0,4,2,7][((p-1)/2+bar+voice)%4])
+   tone(m,t,step*2.8,.042,voice===1?'triangle':'sine')
+  }
+  const ch=line.split('|')[(bar+(bar>=16?2:0))%4][p]
+  if(ch!=='-'&&!(bar%8===7&&p>meter/2)){
+   const v=pitch(+ch+7+(bar%16>=8?2:0)),len=step*[3.2,2,4.5,3.6][voice]
+   tone(v,t,len,.11,voice===1?'triangle':'sine',[.03,.012,.008,.115][voice])
+   tone(v+[12,12,19,12][voice],t,len*.48,voice===2?.024:.011)
+   if(p%3===0)tone(v,t+step*1.5,len,.022)
+  }
+  nextTime+=step;beat++
+ }
 }
-$('music').classList.toggle('off',!state.music);
-$('music').onclick=()=>{state.music=!state.music;save();soundtrack()};
-document.addEventListener('pointerdown',e=>{if(e.target!==$('music'))soundtrack()});
-document.addEventListener('keydown',soundtrack);
-document.addEventListener('visibilitychange',()=>{if(ac)soundtrack()});
+function fadeOut(){
+ if(clock!=null){clearInterval(clock);clock=null}
+ if(master){master.gain.setTargetAtTime(0,ac.currentTime,.095);master=null}
+ playing=-1
+}
+function soundtrack(){
+ const index=selectedTrack(),btn=$('music')
+ btn.classList.toggle('off',!state.music)
+ btn.title=state.music?'Mute · '+scores[index][0]:'Play music'
+ btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(state.music))
+ if(!state.music||document.hidden){fadeOut();return}
+ const Audio=window.AudioContext||window.webkitAudioContext
+ if(!Audio)return
+ try{
+  if(!ac||ac.state==='closed'){fadeOut();ac=new Audio()}
+  if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{})
+  if(playing===index&&clock!=null)return
+  fadeOut();playing=index;master=ac.createGain();master.gain.value=0;master.connect(ac.destination)
+  master.gain.setTargetAtTime(.44,ac.currentTime,.15)
+  nextTime=ac.currentTime+.025;beat=0;schedule();clock=setInterval(schedule,125)
+ }catch{fadeOut();say('Music unavailable in this browser')}
+}
+$('music').onclick=()=>{state.music=!state.music;save();soundtrack()}
+for(const type of ['pointerdown','touchend','keydown','click'])document.addEventListener(type,e=>{
+ if(e.target!==$('music')&&state.music&&(!ac||ac.state!=='running'))soundtrack()
+},{passive:true})
+document.addEventListener('visibilitychange',()=>soundtrack())
+window.addEventListener('pageshow',()=>soundtrack())
+function chooseSong(i,buy=false){
+ if(!currentSave()||!Number.isInteger(i)||i< -1||i>=12)return
+ const previous={song:state.song,songs:state.songs,coins:state.coins,music:state.music}
+ if(i!==-1&&!state.songs.includes(i)){
+  if(!buy||wins(i)!==4||state.coins<songPrice)return
+  state.coins-=songPrice;state.songs=[...state.songs,i]
+ }
+ state.song=i;state.music=true;save()
+ if(!local){Object.assign(state,previous);return}
+ $('coins').textContent=state.coins;soundtrack();musicRoom(i)
+}
+function requestSong(i){
+ if(i===-1||state.songs.includes(i))return chooseSong(i)
+ if(scores[i]&&wins(i)===4)confirmBuy(scores[i][0],songPrice,()=>chooseSong(i,true))
+}
+function musicRoom(focus=selectedTrack()){
+ const now=selectedTrack(),auto=state.song===-1,top=box.scrollTop
+ let list=scores.map(([name],i)=>{
+  const count=wins(i),owned=state.songs.includes(i),ready=count===4,picked=state.song===i
+  let action=picked&&state.music?'Playing':owned?'Play':!ready?count+' / 4':state.coins<songPrice?'Need '+(songPrice-state.coins):'Buy · '+songPrice
+  return '<div class="record '+(i===now?'current':'')+'"><span class="disc d'+i%4+'">♫</span><div>'+name+'<small>'+areas[i]+(owned?' · Owned':'')+'</small></div><button data-song="'+i+'" '+(!local||picked&&state.music||!owned&&(!ready||state.coins<songPrice)?'disabled':'class=gold')+'>'+action+'</button></div>'
+ }).join('')
+ panel('<div class=album><div class=albumTop><button id=shopReturn>‹ Shop</button><span><i></i> '+state.coins+'</span><button id=musicDone>Done</button></div><h2>Trail music</h2><p aria-live=polite>'+(state.music?'♫ Now playing · ':'Muted · ')+scores[now][0]+'</p><button id=autoSong '+(auto&&state.music||!local?'disabled':'')+'>'+(auto?'✓ ':'')+'Follow region</button><p>Clear all four bridges to buy a theme for '+songPrice+' coins. Play owned songs anywhere.</p>'+list+'</div>','music')
+ $('shopReturn').onclick=()=>{shop();box.scrollTop=0}
+ $('musicDone').onclick=closePanel
+ $('autoSong').onclick=()=>chooseSong(-1)
+ box.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>requestSong(+b.dataset.song))
+ box.scrollTop=focus===-1?0:top
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 let n,key,g,goals,bonus,letters,tiles=[],path=[],built,total,walk,locked,pointer,start,last,moved,finished;
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -433,9 +660,9 @@ state.prizes??=[];state.sky??=-1
 }
 initIsland()
 function wins(i){return [0,1,2,3].filter(j=>state.games[4*i+j]?.won).length}
-function startEvent(world,test=false){
+function startEvent(world){
 let now=Date.now();
-state.visit={world,test,end:now+48*hour,rounds:[],order:[world,(world+3)%decks.length,(world+7)%decks.length]};
+state.visit={world,test:false,end:now+48*hour,rounds:[],order:[world,(world+3)%decks.length,(world+7)%decks.length]};
 state.due=now+(48+Math.floor(Math.random()*49))*hour;
 save();return state.visit
 }
@@ -447,7 +674,7 @@ if(!state.visit&&options.length&&now>=(state.due||0)){
 let pool=options.filter(i=>!state.prizes.includes(i));if(!pool.length)pool=options;
 startEvent(pool[Math.floor(Math.random()*pool.length)])
 }
-$('atlas').textContent=state.visit?'✦ World map':'World map'
+$('atlas').querySelector('span').textContent=state.visit?'✦ World map':'World map'
 }
 function panel(html,mode=''){
 displayMode=mode;box.innerHTML=html;if(!box.open)box.showModal()
@@ -456,16 +683,16 @@ function closePanel(){box.close();if(locked)complete()}
 function atlas(i=Math.max(0,Math.floor(n/4))){
 refreshEvent();selectedWorld=i;
 let v=state.visit;
-panel('<h2>World map</h2><div class=route><svg viewBox="0 0 320 300" preserveAspectRatio="none"><path d="M80 25 H240 Q300 50 240 75 H80 Q20 100 80 125 H240 Q300 150 240 175 H80 Q20 200 80 225 H240 Q300 250 240 275 H80" fill="none" stroke="#91efe3" stroke-width="2" stroke-dasharray="4 5"/></svg>'+[0,1,3,2,4,5,7,6,8,9,11,10].map(j=>'<button data-zone="'+j+'" class="'+(i===j?'chosen ':'')+(v?.world===j?'live':'')+'">'+(v?.world===j?'✦ ':'')+areas[j]+'<small>'+(wins(j)===4?'✓ ':j>=10&&!wins(j)?'NEW · ':'')+wins(j)+' / 4</small></button>').join('')+'</div><div id=grid>'+[0,1,2,3].map(k=>{let j=i*4+k,r=state.games[j];return '<button data-round="'+j+'" class="'+(r?.secret?'star ':'')+(r?.won?'won':r?.skipped?'skipped':'')+'" '+(state.unlocked<j?'disabled':'')+'>'+(j+1)+'</button>'}).join('')+'</div><p>'+ (state.unlocked<i*4?'Reach level '+(i*4+1)+' to open this world.':'Clear all four bridges to qualify for events.')+'</p>'+(v?'<button id=visit class=gold>✦ '+titles[v.world]+' · '+v.rounds.filter(x=>x?.won).length+'/3</button>':'<button id=trigger class=gold>Trigger Event</button><p>Playtest the selected world, even if locked.</p>')+'<div><button id=home>My island</button><button id=today>Daily</button><button id=exitMap>Back</button></div>')
+panel('<h2>World map</h2><div class=route><svg viewBox="0 0 320 300" preserveAspectRatio="none"><path d="M80 25 H240 Q300 50 240 75 H80 Q20 100 80 125 H240 Q300 150 240 175 H80 Q20 200 80 225 H240 Q300 250 240 275 H80" fill="none" stroke="#91efe3" stroke-width="2" stroke-dasharray="4 5"/></svg>'+[0,1,3,2,4,5,7,6,8,9,11,10].map(j=>'<button data-zone="'+j+'" class="'+(i===j?'chosen ':'')+(v?.world===j?'live':'')+'">'+(v?.world===j?'✦ ':'')+areas[j]+'<small>'+(wins(j)===4?'✓ ':j>=10&&!wins(j)?'NEW · ':'')+wins(j)+' / 4</small></button>').join('')+'</div><div id=grid>'+[0,1,2,3].map(k=>{let j=i*4+k,r=state.games[j];return '<button data-round="'+j+'" class="'+(r?.secret?'star ':'')+(r?.won?'won':r?.skipped?'skipped':'')+'" '+(state.unlocked<j?'disabled':'')+'>'+(j+1)+'</button>'}).join('')+'</div><p>'+ (state.unlocked<i*4?'Reach level '+(i*4+1)+' to open this world.':'Clear all four bridges to qualify for events.')+'</p>'+(v?'<button id=visit class=gold>✦ '+titles[v.world]+' · '+v.rounds.filter(x=>x?.won).length+'/3</button>':'')+'<div><button id=home>My island</button><button id=today>Daily</button><button id=exitMap>Back</button></div>')
 box.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>atlas(+b.dataset.zone))
 box.querySelectorAll('[data-round]').forEach(b=>b.onclick=()=>load(+b.dataset.round))
-if(v)$('visit').onclick=eventPanel;else $('trigger').onclick=()=>{startEvent(i,true);eventPanel()}
+if(v)$('visit').onclick=eventPanel
 $('today').onclick=()=>load(-1);$('exitMap').onclick=closePanel;$('home').onclick=island;firstGuide('map')
 }
 function eventPanel(){
 refreshEvent();let v=state.visit;if(!v)return atlas()
 let remaining=Math.ceil((v.end-Date.now())/60000)
-panel('<small>'+areas[v.world]+' · '+(v.test?'PLAYTEST':'LIVE')+'</small><h2>'+titles[v.world]+'</h2><p>'+Math.floor(remaining/60)+'h '+remaining%60+'m remaining</p><h3>Island reward · '+prizes[v.world]+'</h3><p>Finish three expert bridges. Four or more letters per word, triple coins and two optional secrets. You can leave and return.</p>'+v.order.map((d,j)=>'<button data-stage="'+j+'" '+(v.rounds[j]?.won?'disabled':'')+' class="'+(v.rounds[j]?.won?'won':'gold')+'">Bridge '+(j+1)+' · '+(v.rounds[j]?.won?'Complete':(v.rounds[j]?.found.length||0)+' / '+decks[d][0].split(' ').length+' words')+'</button>').join('<br>')+'<p>Skipping leaves the bridge unfinished.</p><button id=toMap>World map</button><button id=leave>Campaign</button>')
+panel('<small>'+areas[v.world]+' · '+'LIVE'+'</small><h2>'+titles[v.world]+'</h2><p>'+Math.floor(remaining/60)+'h '+remaining%60+'m remaining</p><h3>Island reward · '+prizes[v.world]+'</h3><p>Finish three expert bridges. Four or more letters per word, triple coins and two optional secrets. You can leave and return.</p>'+v.order.map((d,j)=>'<button data-stage="'+j+'" '+(v.rounds[j]?.won?'disabled':'')+' class="'+(v.rounds[j]?.won?'won':'gold')+'">Bridge '+(j+1)+' · '+(v.rounds[j]?.won?'Complete':(v.rounds[j]?.found.length||0)+' / '+decks[d][0].split(' ').length+' words')+'</button>').join('<br>')+'<p>Your progress is saved between visits.</p><button id=toMap>World map</button><button id=leave>Campaign</button>')
 box.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>load(v.world*4,false,+b.dataset.stage))
 $('toMap').onclick=()=>atlas(v.world);$('leave').onclick=()=>load(state.current);firstGuide('event')
 }
@@ -481,7 +708,7 @@ panel('<h2>'+(done?'Island reward earned!':'Expert bridge complete')+'</h2><p>'+
 if(done)$('equip').onclick=()=>{load(state.current);island()};else $('more').onclick=eventPanel
 $('leave').onclick=()=>load(state.current)
 }
-$('atlas').onclick=()=>atlas();$('island').onclick=()=>island()
+$('atlas').onclick=()=>atlas();$('island').onclick=()=>island(); $('baseCamp').onclick=menu;$('petsNav').onclick=$('petShortcut').onclick;$('shopNav').onclick=$('cash').onclick;
 function island(){
 initIsland();paintTool=0;
 panel('<h2>My island</h2><button class=explain id=isleHelp>How to unlock island rewards</button><canvas width=320 height=210 id=bay></canvas><p id=tip>Pick a decoration, then tap a plot.</p><div id=tools></div><h3>Sky & weather</h3><div id=weather></div><p>'+state.prizes.length+' / 12 event rewards collected</p><button id=collection>Collection</button><button id=mapBack>World map</button><button id=done>Done</button>','island')
@@ -569,13 +796,13 @@ c.globalAlpha=1
 }
 
 function load(i,replay=false,j=-1){
-stage=j;active=j<0?null:state.visit;
+stopFilm();stage=j;active=j<0?null:state.visit;
 if(j>=0&&(!active||Date.now()>=active.end))return load(state.current);
 let d=active?decks[active.order[j]]:null;
 document.body.classList.toggle('expert',!!active);
 displayMode='';
 
-mystery=active?(j===1?null:d.slice(1)):hiddenWords[i+1];hunting=false;festival=0;$('skip').textContent='Skip round';
+mystery=active?(j===1?null:d.slice(1)):hiddenWords[i+1];hunting=false;festival=0;$('finishHunt').hidden=true;
 box.close();n=i;key=i<0?'d'+day:i;if(i>=0&&!active)state.current=i;
 [goals,bonus]=active?[d[0].split(' '),[]]:i<0?dailyPool[day%dailyPool.length]:puzzles[i];
 g=(active?active.rounds:state.games)[active?j:key]??={found:[],extra:[],h:{},won:false};
@@ -584,9 +811,9 @@ if(replay){g.found=[];g.h={}}
 letters=[...goals.at(-1)];locked=finished=false;pointer=null;
 $('place').textContent=n<0?'DAILY CROSSING':areas[Math.floor(i/4)];
 if(active)$('place').textContent=titles[active.world];$('level').textContent=active?'Expert '+(j+1):n<0?'Daily':'Level '+(i+1);
-document.body.classList.toggle('late',goals.length>=7);$('skip').disabled=false;mix();update();walk=built;
+document.body.classList.toggle('late',goals.length>=7);mix();update();walk=built;
 say(active?'4+ letters · Triple coins':!n&&!built?'Swipe C → A → T, or tap each letter and submit':'Find all '+goals.length+' words to cross');
-if(built===total)complete()
+regionTrack=active?active.world:n<0?day%12:Math.floor(i/4);soundtrack();if(built===total)complete()
 }
 $('extras').onclick=()=>{
 if(locked)return
@@ -598,9 +825,10 @@ let badge=$('petBadge').getContext('2d');badge.clearRect(0,0,40,30);traveler(bad
 $('petShortcut').setAttribute('aria-label','Choose companion · '+animals[state.pet??0][0]);
 $('secret').hidden=!mystery;
 $('secret').classList.toggle('found',!!g.secret);
-if(mystery)$('secret').textContent=g.secret?'✦ '+mystery[0]+' · Found':'✦ Secret word · Tap for clue';
-$('hint').innerHTML=state.hintBank?'Free hint ×'+state.hintBank:'Hint <i></i> 10';
-$('hint').classList.toggle('free',!!state.hintBank);
+if(mystery)$('secret').textContent=g.secret?'✦ '+mystery[0]+' ✓':'✦ Secret clue';
+const free=(!g.usedTrailHint?1:0)+state.hintBank+(state.dailyHintDay===day?0:1)
+ $('hint').innerHTML=free?'Hint · '+free+' free':'Hint <i></i> 10';
+$('hint').classList.toggle('free',free>0);
 
 $('extras').textContent='Bonus words · '+g.extra.length;
 built=g.found.join('').length;total=goals.join('').length;$('coins').textContent=state.coins;
@@ -612,7 +840,7 @@ tiles=letters.map((l,i)=>{let a=i*2*Math.PI/letters.length-Math.PI/2,x=150+114*M
 function clearPath(){path=[];paint()}
 function paint(p){tiles.forEach((t,i)=>t.e.classList.toggle('on',path.includes(i)));$('word').textContent=path.map(i=>letters[i]).join('');let a=path.map(i=>tiles[i]);if(p)a.push(p);$('line').setAttribute('points',a.map(t=>t.x+','+t.y).join(' '))}
 function pos(e){let r=wheel.getBoundingClientRect();return{x:(e.clientX-r.left)*300/r.width,y:(e.clientY-r.top)*300/r.height}}
-function hit(p){return tiles.findIndex(t=>Math.hypot(p.x-t.x,p.y-t.y)<28)}
+function hit(p){let best=-1,d=36;tiles.forEach((t,i)=>{let r=Math.hypot(p.x-t.x,p.y-t.y);if(r<d){best=i;d=r}});return best}
 function add(i){if(i<0)return;if(path.at(-2)===i)path.pop();else if(!path.includes(i))path.push(i)}
 wheel.onpointerdown=e=>{if(e.target===$('mix')||locked||pointer!=null)return;start=last=pos(e);let i=hit(start);if(i<0)return;pointer=e.pointerId;wheel.setPointerCapture(pointer);moved=false;add(i);paint()};
 wheel.onpointermove=e=>{if(pointer!==e.pointerId)return;let p=pos(e);if(Math.hypot(p.x-start.x,p.y-start.y)>26)moved=true;
@@ -621,7 +849,7 @@ wheel.onpointerup=e=>{if(pointer!==e.pointerId)return;wheel.onpointermove(e);poi
 wheel.onpointercancel=()=>{pointer=null;clearPath()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;clearPath();save()}});
 function submit(){
-if(locked||expired())return;let w=path.map(i=>letters[i]).join('');clearPath();
+if(conflict||locked||expired())return;let w=path.map(i=>letters[i]).join('');clearPath();
 if(active&&w.length<4)return say('Choose at least four letters');if(w.length<3)return say('Choose at least three letters');
 if(g.found.includes(w)||g.extra.includes(w))return say(w+' already found');
 if(goals.includes(w)){g.found.push(w);if(!g.won)state.coins+=active?6:2;say(w+'  ·  +'+w.length+' blocks'+(g.won?'':active?' · +6 coins':' · +2 coins'))}
@@ -629,21 +857,21 @@ else if(lexicon.has(w)){g.extra.push(w);state.coins+=active?15:5;if(mystery&&w==
 g.secret=true;state.hintBank++;festival=4800;say('✦ '+w+' · +1 free hint · +'+(active?15:5)+' coins')
 }else say(w+' · Bonus word! +'+(active?15:5)+' coins')}
 else return say(w+' isn’t in this dictionary');
-update();if(built===total&&(!hunting||g.secret)){finished=false;locked=true;$('skip').disabled=true}
+update();if(built===total&&(!hunting||g.secret)){finished=false;locked=true;$('finishHunt').hidden=true;if(!hunting)startFilm()}
 }
-$('hint').onclick=()=>{if(locked||expired())return;let w=goals.find(w=>!g.found.includes(w)&&(g.h[w]||0)<w.length);if(!w)return say('Trace the revealed words');if(state.hintBank>0){state.hintBank--;say('Free hint used · No coins spent')}else if(state.coins>=10)state.coins-=10;else say('Free clue to keep you moving');g.h[w]=(g.h[w]||0)+1;update()};
+$('hint').onclick=()=>{if(locked||expired())return;let w=goals.find(w=>!g.found.includes(w)&&(g.h[w]||0)<w.length);if(!w)return say('Trace the revealed words');if(!g.usedTrailHint){g.usedTrailHint=true;say('Free crossing hint used')}else if(state.dailyHintDay!==day){state.dailyHintDay=day;say('Daily hint used')}else if(state.hintBank>0){state.hintBank--;say('Free hint used · No coins spent')}else if(state.coins>=10)state.coins-=10;else return say('Find bonus words for coins or a secret for a hint.');g.h[w]=(g.h[w]||0)+1;update()};
 $('mix').onclick=mix;$('clear').onclick=clearPath;$('submit').onclick=submit;
-document.onkeydown=e=>{if(guide.open||box.open||locked||pointer!=null||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace')path.pop();else if(e.key==='Escape')clearPath();else{let i=letters.findIndex((l,j)=>l===e.key.toUpperCase()&&!path.includes(j));if(i>=0)path.push(i)}paint()};
-$('skip').onclick=()=>{
-if(locked||pointer!=null)return;
-if(active){eventPanel();return}if(hunting){complete();return}if(n<0){load(state.current);return}
-if(!g.won)g.skipped=true;
-state.unlocked=Math.max(state.unlocked,Math.min(n+1,puzzles.length-1));save();
-if(n===puzzles.length-1){menu();return}
-load(n+1)
-};
+document.onkeydown=e=>{if(conflict||guide.open||box.open||locked||pointer!=null||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace')path.pop();else if(e.key==='Escape')clearPath();else{let i=letters.findIndex((l,j)=>l===e.key.toUpperCase()&&!path.includes(j));if(i>=0)path.push(i)}paint()};
+$('finishHunt').onclick=()=>{if(hunting&&!locked){$('finishHunt').hidden=true;complete()}}
+
+
+
+
+
+
+
 function menu(){if(active)return eventPanel();
-box.innerHTML='<h2>Crossings</h2><button id=backup>Save &amp; transfer</button><button id=helpMenu>How to play</button><button id=openMap>World map</button><button id=hut>My island</button><button class=gold id=daily>Daily puzzle '+(state.games['d'+day]?.won?'✓':'')+'</button><div id=grid>'+puzzles.map((_,i)=>'<button data-i="'+i+'" class="'+(state.games[i]?.secret?'star ':'')+(state.games[i]?.won?'won':state.games[i]?.skipped?'skipped':'')+'" '+(i>state.unlocked?'disabled':'')+'>'+(i+1)+'</button>').join('')+'</div><p>✦ '+Object.values(state.games).filter(x=>x.secret).length+' / 12 secrets found<br>Green levels are complete. Gold outlines mark skipped rounds. Return anytime to finish them.</p><p>'+(local?'Progress saves on this device.':'Browser storage unavailable.')+'</p><button id=resume>Resume</button><small style="display:block;font-size:11px;margin-top:10px">US dictionary · Kevin Atkinson (LGPL) · Wordbound additions</small>';
+box.innerHTML='<h2>Crossings</h2><button id=backup>Save &amp; transfer</button><button id=helpMenu>How to play</button><button id=openMap>World map</button><button id=hut>My island</button><button class=gold id=daily>Daily puzzle '+(state.games['d'+day]?.won?'✓':'')+'</button><div id=grid>'+puzzles.map((_,i)=>'<button data-i="'+i+'" class="'+(state.games[i]?.secret?'star ':'')+(state.games[i]?.won?'won':state.games[i]?.skipped?'skipped':'')+'" '+(i>state.unlocked?'disabled':'')+'>'+(i+1)+'</button>').join('')+'</div><p>✦ '+Object.values(state.games).filter(x=>x.secret).length+' / 12 secrets found<br>Green levels are complete. Return anytime to finish them.</p><p>'+(local?'Progress saves on this device.':'Browser storage unavailable.')+'</p><button id=resume>Resume</button><small style="display:block;font-size:11px;margin-top:10px">US dictionary · Kevin Atkinson (LGPL) · Wordbound additions</small>';
 $('backup').onclick=transfer;$('helpMenu').onclick=()=>openGuide('',true);$('openMap').onclick=()=>atlas();$('hut').onclick=island;$('grid').onclick=e=>{if(e.target.dataset.i)load(+e.target.dataset.i)};$('daily').onclick=()=>load(-1);$('resume').onclick=()=>locked?complete():box.close();if(!box.open)box.showModal()
 }
 function checkTransfer(data){
@@ -651,12 +879,12 @@ function checkTransfer(data){
  const check=x=>{if(!x)throw Error('Unsupported save')};
  const list=(a,max)=>Array.isArray(a)&&a.every(i=>integer(i,max))&&new Set(a).size===a.length;
  check(data?.format==='wordbound-1'&&s&&integer(s.coins)&&integer(s.hintBank)&&integer(s.unlocked,47)&&integer(s.current,s.unlocked));
- check(validPets(s));
- check(list(s.owned,5)&&integer(s.fox,2)&&s.bridge>=3&&s.owned.includes(s.fox)&&s.owned.includes(s.bridge)&&typeof s.music==='boolean');
+ check(validPets(s));check(s.dailyHintDay===undefined||integer(s.dailyHintDay));
+ check(list(s.owned,5)&&integer(s.fox,2)&&s.bridge>=3&&s.owned.includes(s.fox)&&s.owned.includes(s.bridge)&&typeof s.music==='boolean');check(validSongs(s));
  check(list(s.prizes,11)&&(s.sky===-1||s.prizes.includes(s.sky)&&!kinds.includes(s.sky)));
  check(Array.isArray(s.plots)&&s.plots.length===15&&s.plots.every(i=>i===null||integer(i,2)||integer(i,15)&&kinds.includes(i-4)&&s.prizes.includes(i-4)));
  function round(r,words){
- check(r&&Array.isArray(r.found)&&Array.isArray(r.extra)&&r.h&&typeof r.h==='object'&&typeof r.won==='boolean');
+ check(r&&[undefined,true,false].includes(r.usedTrailHint)&&Array.isArray(r.found)&&Array.isArray(r.extra)&&r.h&&typeof r.h==='object'&&typeof r.won==='boolean');
  check(r.found.every(w=>words.includes(w))&&new Set(r.found).size===r.found.length&&r.extra.every(w=>typeof w==='string'&&/^[A-Z]{3,9}$/.test(w)));
  check(Object.entries(r.h).every(([w,v])=>words.includes(w)&&integer(v,w.length)));
  }
@@ -674,7 +902,7 @@ function checkTransfer(data){
  return s
 }
 function emptyProfile(){
- return local&&!state.pets?.length&&state.coins===30&&!state.unlocked&&!state.visit&&!state.due&&!state.prizes.length&&!state.hintBank&&state.owned.length===2&&JSON.stringify(state.plots)==='[0,null,2,null,0,null,1,null,1,null,null,null,null,null,null]'&&Object.values(state.games).every(r=>!r.found.length&&!r.extra.length&&!r.won&&!r.skipped&&!Object.keys(r.h).length)
+ return !state.songs.length&&local&&!state.unlocked&&!state.pets?.length&&state.coins===30&&!state.visit&&!state.due&&!state.prizes.length&&!state.hintBank&&state.owned.length===2&&JSON.stringify(state.plots)==='[0,null,2,null,0,null,1,null,1,null,null,null,null,null,null]'&&Object.values(state.games).every(r=>!r.found.length&&!r.extra.length&&!r.won&&!r.skipped&&!Object.keys(r.h).length)
 }
 function transfer(){
  panel('<h2>Save &amp; transfer</h2><p>Keep this file in Files or Drive. To move devices, open this menu in a fresh game and choose the file. Saves do not sync automatically.</p><a id=downloadSave download="Wordbound-'+day+'-L'+(state.current+1)+'.json">Download backup · '+state.coins+' coins</a>'+(emptyProfile()?'<label>Choose a Wordbound backup<br><input id=saveFile type=file accept=".json,application/json"></label><p id=backupStatus role=status></p><button id=restore hidden>Restore this save</button>':'<p>Restore is only available in a fresh game to protect your progress.</p>')+'<br><button id=backMenu>Back to crossings</button>');
@@ -700,18 +928,22 @@ function transfer(){
  }catch{if(input.files[0]===f)status.textContent='Unsupported or damaged save. Your game is unchanged.'}
  }
 }
-$('menu').onclick=menu;box.oncancel=e=>{if(locked){e.preventDefault();if(active&&state.visit!==active)load(state.current);else complete()}};
-function complete(){if(active)return eventWin();locked=finished=true;let fresh=!g.won;if(fresh){g.won=true;state.coins+=15;if(n>=0)state.unlocked=Math.max(state.unlocked,Math.min(n+1,puzzles.length-1));update();refreshEvent()}
+$('menu').onclick=menu
+box.oncancel=e=>{if(locked){e.preventDefault();if(!finished) return;if(active){if(state.visit!==active)load(state.current);else eventPanel()}else complete()}}
+box.onclose=()=>{if(!box.open&&locked&&finished&&!conflict){if(active){if(state.visit!==active)load(state.current);else eventPanel()}else complete()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&locked&&box.open&&!guide.open&&!conflict&&!$('pay').open){e.preventDefault();e.stopImmediatePropagation();box.oncancel(e)}},true)
+function complete(){stopFilm();if(active)return eventWin();locked=finished=true;let fresh=!g.won;if(fresh){g.won=true;state.coins+=15;if(n>=0)state.unlocked=Math.max(state.unlocked,Math.min(n+1,puzzles.length-1));update();refreshEvent()}
 box.innerHTML='<h2>'+(n===puzzles.length-1?''+(puzzles.every((_,j)=>state.games[j]?.won)?'All 48 bridges complete!':'Final bridge complete!')+'':n<0?'Daily complete!':'Bridge complete!')+'</h2><p>'+total+' blocks · '+goals.length+' words'+(fresh?'<br>+15 completion coins':'')+'</p><button id=next class=gold>'+(n<0?'Campaign':n===puzzles.length-1?'Choose level':'Next crossing')+'</button><button id=again>Replay</button>';
 if(state.visit){box.innerHTML+='<br><button id=goEvent>✦ '+titles[state.visit.world]+'</button>'; $('goEvent').onclick=eventPanel}
 if(mystery&&!g.secret){
 box.innerHTML+='<p>There’s still a secret word here.</p><button id=hunt>Keep looking</button>';
-$('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('skip').disabled=false;$('skip').textContent='Finish';say('Tap the secret badge for a clue')}
+$('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('finishHunt').hidden=false;say('Tap the secret badge for a clue')}
 }
 if(fresh&&n>=0){let reward=animals.find(a=>a[5]===winsFor(state));if(reward)box.innerHTML+='<p style="color:#ffda84">✦ '+reward[0]+' unlocked! Tap the portrait on your next crossing.</p>'}
+if(n>=0&&wins(Math.floor(n/4))===4){let region=Math.floor(n/4);if(fresh){regionTrack=(region+1)%12;soundtrack()}if(!state.songs.includes(region))box.innerHTML+='<p style="color:#ffda84">♫ '+scores[region][0]+' is now available in Trail music.</p><button id=wonSong>View song · 100 coins</button>'}
 box.innerHTML+='<br><button id=mapWon>World map</button><button id=isleWon>My island</button><button id=wonMenu>Crossings &amp; saves</button>';
-$('wonMenu').onclick=menu;$('mapWon').onclick=()=>atlas();$('isleWon').onclick=island;
-if(mystery&&!g.secret)$('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('skip').disabled=false;$('skip').textContent='Finish';say('Tap the secret badge for a clue')};
+if($('wonSong'))$('wonSong').onclick=()=>{musicRoom();let row=box.querySelector('[data-song="'+Math.floor(n/4)+'"]');if(row)row.scrollIntoView({block:'center'})};$('wonMenu').onclick=menu;$('mapWon').onclick=()=>atlas();$('isleWon').onclick=island;
+if(mystery&&!g.secret)$('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('finishHunt').hidden=false;say('Tap the secret badge for a clue')};
 if(state.visit)$('goEvent').onclick=eventPanel;$('next').onclick=()=>n===puzzles.length-1?menu():load(n<0?state.current:n+1);$('again').onclick=()=>load(n,true);if(!box.open)box.showModal()}
 
 
@@ -719,11 +951,46 @@ const cv=$('art'),c=cv.getContext('2d');
 function R(color,x,y,w,h){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
 function circle(color,x,y,r){for(let j=-r;j<=r;j++){let a=Math.round(Math.sqrt(r*r-j*j));R(color,x-a,y+j,2*a+1,1)}}
 let prev=0,arrival=0;
+let filmTime=-1
+const cinema=$('cinema'),film=$('film')
+function startFilm(){
+ if(typeof window.matchMedia!=='function'||window.matchMedia('(prefers-reduced-motion: reduce)').matches||box.open||guide.open)return
+ filmTime=0
+ $('sceneTitle').textContent=$('place').textContent
+ $('caption').style.opacity=0
+ cinema.showModal()
+}
+function stopFilm(){
+ if(filmTime<0)return
+ filmTime=-1
+ cinema.close()
+}
+$('endFilm').onclick=()=>{if(filmTime>=0){stopFilm();walk=total;arrival=800;festival=0;complete()}}
+cinema.oncancel=e=>{e.preventDefault();$('endFilm').onclick()}
+function smoothStep(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+function showFilm(x,W){
+ const w=cinema.clientWidth,h=cinema.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1)
+ if(!w||!h)return
+ let f=film.getContext('2d')
+ if(film.width!==Math.round(w*ratio)||film.height!==Math.round(h*ratio)){film.width=Math.round(w*ratio);film.height=Math.round(h*ratio)}
+ f.setTransform(ratio,0,0,ratio,0,0);f.imageSmoothingEnabled=false
+ const enter=smoothStep(filmTime/460),r=cv.getBoundingClientRect()
+ f.clearRect(0,0,w,h)
+ f.fillStyle='rgba(8,26,42,'+enter+')';f.fillRect(0,0,w,h)
+ const closeUp=Math.min(h*.59,Math.max(r.height*1.55,w*.95))
+ const height=r.height+(closeUp-r.height)*enter,width=Math.max(w,W*height/154)
+ let left=Math.min(0,Math.max(w-width,w*.47-x*width/W))
+ let top=r.top*(1-enter)+(h-height)*.5*enter
+ f.drawImage(cv,left,top,width,height)
+ f.fillStyle='#ffc970';f.fillRect(0,top-2,w,2);f.fillRect(0,top+height,w,2)
+ $('caption').style.opacity=enter
+}
+
 function frame(ms){
 if(ms-lastTick>30000){refreshEvent();lastTick=ms;if(active&&!box.open)expired()}
 renderBay(ms/1000);
-let dt=Math.min(60,ms-prev);prev=ms;let t=ms/1000;
-let W=Math.max(184,Math.round(cv.clientWidth/cv.clientHeight*154));if(cv.width!==W){cv.width=W;cv.height=154}
+let dt=Math.min(60,ms-prev);prev=ms;let t=ms/1000;if(filmTime>=0)filmTime+=dt;
+let W=Math.max(166,Math.round(cv.clientWidth/cv.clientHeight*154));if(cv.width!==W){cv.width=W;cv.height=154}
 let world=n<0?3:Math.floor(n/4),zone=[0,1,2,3,4,0,2,1,3,4,1,4][world],[sky,haze,far,near,pine,grass]=[
 ['#59bdd6','#ffedb0','#76abb3','#458899','#185764','#8dc954'],
 ['#fa9572','#ffe5a0','#ca7e6b','#8e5562','#673949','#f2a441'],
@@ -774,7 +1041,7 @@ for(let i=0;i<24;i++){let px=(i*59+t*2)%W,py=53+(i*17)%47+Math.sin(t+i)*3;c.glob
 if(zone===2||world===8||world===5)for(let j=0;j<32;j++){
 let px=(j*59+Math.sin(t+j)*5+W)%W,py=(j*31+t*(4+j%6))%130;
 R(zone===2?'#ffffffbd':world===8?'#ffbfe1cc':'#ffe887cc',px,py,zone===2?1:2,1)}
-let speed=dt*total/2350;walk=Math.min(built,walk+speed);let dx=span/total;
+let speed=dt*total/2350;walk=filmTime>=0?total:Math.min(built,walk+speed);let dx=span/total;
 
 const [,,dark,wood,gold,trim]=goods[state.bridge],ink='#34283b';
 const arch=u=>Math.round(6*Math.sin(Math.PI*Math.max(0,Math.min(1,u/span))));
@@ -818,7 +1085,13 @@ if(end>0&&end<span){let h=82-arch(end);R('#fff3a9',L+end-2,h,2,9);for(let j=0;j<
 if(walk<total)arrival=0;else arrival+=dt;
 let moving=walk<built||(walk===total&&arrival<200);
 let x=L-10+walk*dx+Math.min(1,arrival/200)*20,y=82-arch(x-L)-(moving?Math.abs(Math.sin(t*15))*3:0);
-traveler(c,x,y,t,moving);petScene(t);
+if(filmTime>=0){
+ const u=Math.min(1,Math.max(0,(filmTime-390)/2050))
+ moving=u>0&&u<1
+ x=L-10+(span+20)*u
+ y=82-arch(x-L)-(moving?Math.abs(Math.sin(t*14))*3:0)-Math.max(0,Math.sin(Math.min(1,Math.max(0,(filmTime-2440)/380))*Math.PI))*9
+}
+c.save();c.translate(Math.round(x),Math.round(y));let petScale=filmTime>=0?1.33:1.14;c.scale(petScale,petScale);traveler(c,0,0,t,moving);c.restore();petScene(t);
 if(moving||arrival>0&&arrival<600)for(let i=0;i<10;i++){let p=(i*.37+t*1.6)%1;R('#fff5ac',x-9+Math.cos(i*8)*p*18,y-3-18*p,2-p,2-p)}
 if(active){
 let w=active.world
@@ -836,15 +1109,16 @@ if(w===6)R('#c8efffa0',x,107+i%21,12,2)
 if(festival>0){
 festival=Math.max(0,festival-dt);
 celebrate(1-festival/4800,W)}
-if(locked&&!finished&&festival===0&&arrival>600&&!box.open&&!guide.open)complete();
+if(filmTime>=0){showFilm(x,W);if(filmTime>=3060&&festival===0)stopFilm()}
+if(filmTime<0&&locked&&!finished&&festival===0&&arrival>600&&!box.open&&!guide.open)complete();
 requestAnimationFrame(frame)}
-$('saveWarning').hidden=local;refreshEvent();load(state.current);firstGuide('welcome');requestAnimationFrame(frame);
+$('saveWarning').hidden=local;refreshEvent();load(state.current);firstGuide('welcome');if(!guide.open&&!box.open&&newTraveler&&state.pet===undefined)petShop(0,true);requestAnimationFrame(frame);
 
 if(typeof ResizeObserver!=='undefined'){
  const stageView=document.querySelector('section'),actions=document.querySelector('nav')
  const fit=()=>{
- let room=window.innerHeight-(actions.getBoundingClientRect().bottom-stageView.offsetHeight)-parseFloat(getComputedStyle(document.body).paddingBottom)-10
- stageView.style.maxHeight=Math.max(154,Math.floor(room))+'px'
+ let room=window.innerHeight-(actions.getBoundingClientRect().bottom-window.document.documentElement.getBoundingClientRect().top-stageView.offsetHeight)-parseFloat(getComputedStyle(document.body).paddingBottom)-7
+ stageView.style.maxHeight=Math.max(84,Math.floor(room))+'px'
  }
  const observe=new ResizeObserver(fit)
  for(let el of [$('slots'),wheel,actions,document.querySelector('header')])observe.observe(el)

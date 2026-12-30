@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.7 · G-Bird Studios</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.7.1 · G-Bird Studios</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102539;color:#fff6d9;font:600 16px system-ui,sans-serif;text-align:center;user-select:none}button{color:inherit;background:#23445a;border:none;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:0 3px #091f30;touch-action:manipulation}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}
 header,.row,nav{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(94%,560px)}header{height:62px}header button{padding:8px 13px;font-size:20px}h1{font:1000 23px system-ui;letter-spacing:-1px;margin:0}em{color:#ffbf50;font-style:normal}#cash{display:flex;align-items:center;gap:6px;color:#ffda77}i{display:inline-block;width:17px;height:17px;background:#ef9225;border:3px solid #ffd563;border-radius:50%;box-shadow:0 2px #974e20,inset 2px 1px #ffb72f;vertical-align:-2px}
@@ -66,6 +66,20 @@ header{gap:4px}#cash{font-variant-numeric:tabular-nums}#coins{overflow-wrap:anyw
 #bar{background:linear-gradient(90deg,#42d5b3,#ffda77);transition:width .35s}
 #downloadSave{display:block;color:#ffda77;padding:15px}#saveFile{max-width:100%;font-size:16px}#backupStatus{color:#ffdc91}
 @media(prefers-reduced-motion:reduce){#bar{transition:none}}
+
+body section,body.late section,body.expert section{height:clamp(185px,36svh,490px);min-height:0;background:#245876}
+header{height:54px}
+#place{top:6px;padding:4px 12px;font-size:12px}
+.row{margin:6px auto}
+#msg{height:26px;padding-top:6px}
+#word{height:30px}
+#word:empty{height:14px}
+#msg:has(+ #word:not(:empty)){height:10px;visibility:hidden}
+nav{margin:14px auto 10px}
+body #wheel,body.late #wheel,body.expert #wheel{width:min(67vw,29svh,320px);min-width:208px}
+#slots{min-height:32px}
+@media(max-height:750px){body section,body.late section,body.expert section{height:31svh}header{height:48px}nav button{padding:10px 3px}#slots{gap:6px 9px}}
+@media(min-width:800px) and (min-height:600px){body{max-width:1120px;margin:auto}body section,body.late section,body.expert section{height:38svh}}
 </style>
 <header><button id=menu aria-label="Level menu">☰</button><h1>WORD<em>BOUND</em></h1><button id=music aria-label="Toggle music">♫</button><button id=cash aria-label="Coin shop">Shop <i></i><span id=coins></span></button></header>
 <section><canvas id=art></canvas><div id=place></div><button id=secret hidden></button></section>
@@ -73,7 +87,7 @@ header{gap:4px}#cash{font-variant-numeric:tabular-nums}#coins{overflow-wrap:anyw
 <div id=slots></div><div id=msg role=status></div><div id=word></div>
 <div id=wheel><svg viewBox="0 0 300 300"><polyline id=line fill=none stroke="#ffc251" stroke-width=13 stroke-linecap=round stroke-linejoin=round /></svg><button id=mix aria-label="Shuffle letters">⟳</button></div>
 <nav><button id=clear>Clear</button><button id=submit class=gold>Submit</button><button id=hint>Hint <i></i> 10</button></nav>
-<div class=dock><button id=atlas>World map</button><button id=island>My island</button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.7.0</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog>
+<div class=dock><button id=atlas>World map</button><button id=island>My island</button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.7.1</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog>
 <script>
 const $=id=>document.getElementById(id),wheel=$('wheel'),box=$('box'),say=s=>$('msg').textContent=s;
 const puzzles=[[["CAT","COAT","COAST"],["ACT","OAT","SAT","COT","COST","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ASCOT","SOT","ACTS","COATS"]],[["PAN","PEN","PLAN","LANE","PLANE"],["NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN"]],[["ONE","TEN","TONE","NOTES","STONE"],["SON","NET","SET","TON","TOE","NOT","NEST","SENT","NOSE","TONS","NOTE","ONES","TENS","TOES","SNOT","ONSET","NETS","SOT","EON","EONS","STENO","NOES"]],[["EAR","TEA","HEAT","TEAR","HEART"],["ART","ARE","RAT","EAT","ATE","HAT","HER","HARE","RATE","HATE","HEAR","EARTH","TAR","ERA","HART","HATER","TARE","THE"]],[["ANT","NET","LATE","PLANT","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","TEN","TEA","EAT","ATE","PAT","PET","LET","TAP","TAN","PLATE","PLEAT","NEAT","LENT","TALE","PETAL","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["SEA","ARM","TEAM","STAR","MASTER","STREAM"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","MAT","MEAT","MATE","TAME","EAST","SEAT","REST","STEM","STEAM","SMART","TEAMS","TAR","STARE","EARS","ERA","TARE","ASTER","ERAS","MARE","MART","MAST","MATES","MESA","MET","RAM","RAMS","REAM","SAME","SATE","SEAM","SEAR","SMEAR","TAMER","TEAS","TERM","TRAM","MATS","RATS","MEATS","EATS","TAMES","TEARS","MARS","ARMS","MARES","TARS","RATES"]],[["RED","END","READ","GEAR","DANGER","GARDEN"],["EAR","ARE","AGE","DEN","RAN","RAG","AND","NEAR","DEAR","DARE","DRAG","RAGE","GRADE","RANGE","ANGER","GRAND","ERA","AGED","DARN","DEAN","EARN","DREG","GANDER","GRAD","GRAN","NAG","NERD","RAD","RANG","RANGED","REND"]],[["SUN","SET","NEST","TUNE","SUNSET"],["TEN","NET","SENT","TENS","USE","NUT","TUN","SUES","TUNES","NUTS","NETS","UNSET","SUE","SETS","STUN","SUET","USES","SUNS"]],[["CUP","PET","RICE","TRIP","PRICE","PICTURE"],["CUT","PUT","TIE","RIP","TIP","ICE","CURE","PURE","TIRE","RIPE","TRUE","TRUCE","ERUPT","RUE","PIE","CITE","CREPT","CUE","CURT","CUTE","CUTIE","EPIC","IRE","PER","PERT","PIER","PIT","PRECUT","RITE","RUT","TIC","TIER","TRIPE"]],[["JOY","RUN","ONE","YOUR","ENJOY","JOURNEY"],["RYE","URN","YEN","NOR","ORE","RUE","JURY","JOE","RUNE","EON","EURO","JOEY","OUR","ROE","YORE","YOU"]],[["RAIN","BOW","AIR","BARN","BRAIN","RAINBOW"],["RAN","NOR","ROW","BOAR","ROB","RAW","WIN","NOW","OWN","BAN","WAR","BAR","IRON","BROWN","WORN","BARON","BIN","BIO","BOA","BORN","BRA","BRAN","BRAWN","BROW","ION","NAB","NIB","OAR","ORB","RIB","ROBIN","WARN","WON"]],[["STAR","ART","EAST","TREE","EATER","EASTER"],["SAT","SET","EAR","TEA","TEAR","ARE","RAT","EAT","ATE","RATE","SEA","SEAT","REST","TAR","TEASE","STARE","STEER","ERASE","SEE","EARS","EASE","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES"]],[["MAN","TIN","MINT","UNIT","MOUNT","NATION","MOUNTAIN"],["OAT","TON","NOT","ANT","TAN","MAT","NUT","TUN","AIM","OUT","MAIN","INTO","AUTO","AMOUNT","UNION","ION","AMINO","ANOINT","ANTI","ATOM","AUNT","INN","MOAN","MOAT","NOUN","NUN","OMIT","TUNA","UNTO"]],[["RAT","LINE","RAIN","GIANT","TRAIN","ANGLE","TRIANGLE"],["LANE","LEAN","TEN","NET","EAR","TEA","TEAR","ART","ARE","EAT","ATE","RATE","ANT","LATE","LET","TAN","NEAT","LENT","GEAR","AGE","RAN","RAG","NEAR","RAGE","RANGE","ANGER","TIE","TIRE","AIR","TAR","TIN","TAG","LIE","LEG","RING","TALE","REAL","GAIN","TILE","GATE","GREAT","LEARN","ALERT","TRAIL","TRIAL","TINGLE","LIT","TAIL","GIRL","LATER","ALTER","GRAIN","RATING","ALE","LEA","ELAN","ERA","TARE","ALT","ANTE","TEAL","EARN","GRAN","NAG","RANG","IRE","RITE","TIER","ANTI","AGENT","AGILE","ALIEN","ALIGN","ANGEL","ANGLER","ANTLER","EARL","EATING","ENTAIL","GAIT","GALE","GARNET","GEL","GELATIN","GENT","GET","GLARE","GLEAN","GLEN","GLINT","GNAT","GRAIL","GRANITE","GRANT","GRATE","GRIN","GRIT","INERT","INTEGRAL","INTER","IRATE","LAG","LAIR","LARGE","LIAR","LIEN","LINEAR","LINER","LINGER","LINT","LITER","NAIL","RAIL","RANT","REGAL","REIGN","REIN","RENT","RENTAL","RETAIL","RETAIN","RETINA","RIG","RILE","RINGLET","TAGLINE","TANG","TANGLE","TIGER","TINGE","TRIAGE"]],[["SEA","CAT","BAKE","BACK","STACK","TRACK","BRACKET","BRACKETS"],["ACT","SAT","CAST","CATS","SCAT","SAC","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","CAR","BAT","CART","RACE","CARE","BEAR","EARS","ASK","STEAK","BREAK","BASKET","BREAKS","BAKER","BEAST","BRAKE","CASE","TAB","BEAT","RACKET","ACTS","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ACE","ACRE","ARC","ARK","BACKER","BACKREST","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRACE","BRAT","CAB","CAKE","CASK","CASKET","CASTER","CATER","CRAB","CRATE","CREAK","CREST","RACK","RAKE","REACT","RECAST","SABER","SACK","SAKE","SCAR","SCARE","SECT","SETBACK","SKATE","SKATER","STAKE","STARK","STREAK","TACK","TAKE","TAKER","TAKES","TASK","TEAK","TRACE","TREK","RACES","CARES","CARS","TRACKS","BEARS","BAKES","BATS","CARTS","CRABS","TREKS"]],[["SUN","SIN","RISE","SURE","RINSE","NURSE","SUNRISE"],["USE","SUES","RUN","URN","RUE","RUNE","SIRE","RUIN","SUE","USES","SUNS","IRE","REIN","INSURE","ISSUE","RESIN","RISEN","RUSE","SINE","SINUS","SIR","SIREN","USER","RUNS","URNS","RUINS","SINS","RUNES"]],[["VAN","RED","TREE","TUNE","EVENT","NATURE","VENTURE","ADVENTURE"],["TEN","NET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","ANT","TAN","NEAT","END","READ","DEN","RAN","AND","NEAR","DEAR","DARE","NUT","TUN","TRUE","RUN","URN","RUE","RUNE","EATER","TAR","DUE","DEER","TURN","DATE","EVER","UNDER","TRADE","TREND","AVERT","ERA","TARE","ANTE","DARN","DEAN","EARN","NERD","RAD","REND","RUT","TEE","AUNT","TUNA","RANT","RENT","ADVENT","AVENUE","DART","DAUNT","DENT","DETER","DUET","DUNE","DUVET","EARNED","EATEN","ENDURE","ENTER","EVADE","EVE","EVEN","NEED","NERVE","NEVER","RATED","RAVE","RAVEN","REED","RUDE","TAVERN","TEEN","TEND","TENDER","TENURE","TREAD","TUNDRA","TUNER","TURNED","UNREAD","VANE","VEER","VENT","VENUE","VET","VETERAN"]],[["ART","AIR","SALT","STAR","LIGHT","RIGHT","STRAIGHT","STARLIGHT"],["SAT","RAT","HAT","RAG","TAR","TAG","TRAIL","TRIAL","HIT","SIT","LIT","HIS","GAS","LAST","TAIL","SAIL","LIST","GIRL","HAIR","SIGHT","TIGHT","START","SHIRT","STAIR","HART","ALT","RATS","TARS","GAIT","GRAIL","GRIT","LAG","LAIR","LIAR","RAIL","RIG","SIR","ALIGHT","ARTIST","ASH","GIRTH","GRITS","HAIL","HALT","HAS","HILT","ITS","LASH","RASH","RIGHTS","SIGH","SILT","SLIGHT","STAG","STARLIT","STILT","STIR","STRAIT","TART","THAT","THIRST","THIS","TIGHTS","TILT","TRAILS","TRAIT","TRASH","HAIRS","HATS","HITS"]],[["SEA","SHE","ROSE","SHARE","SHORE","HORSE","SEAHORSE"],["EAR","ARE","HER","HARE","HEAR","ORE","ERASE","SEE","SHOES","EARS","SEAS","EASE","HERE","HERO","SHOE","ERA","ERAS","SEAR","ROE","OAR","SEER","ASH","HAS","RASH","AROSE","ASHORE","EASES","HEARS","HEROES","HOARSE","HOSE","SASH","SEASHORE","SEES","SHEAR","SHEER","SOAR","SORE"]],[["SEA","ASK","FAST","BEAR","STEAK","BREAK","BASKET","FASTER","BREAKFAST"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","BAKE","BAT","EARS","FEAR","FAKE","BREAKS","BAKER","BEAST","BRAKE","FEAST","AFTER","FARE","TAB","BEAT","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ARK","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRAT","RAKE","SABER","SAKE","SKATE","SKATER","STAKE","STARK","STREAK","TAKE","TAKER","TAKES","TASK","TEAK","TREK","BEARS","BAKES","BATS","TREKS","AFAR","AREA","FAR","FAT","FATE","FEAT","FEATS","FETA","FRET","KARATE","RAFT","SAFE"]],[["OWL","FLOW","SNOW","WOLF","SELF","SLOW","LOWER","FLOWER","SUNFLOWER"],["ONE","SON","NOSE","ONES","SUN","USE","RUN","URN","NOR","ORE","RUE","RUNE","ROW","NOW","OWN","WORN","SURE","NURSE","SUE","ROSE","RULE","FLOWS","LURE","EON","EONS","NOES","EURO","OUR","ROE","WON","RUSE","USER","RUNS","URNS","SORE","ELF","FERN","FEW","FLEW","FLOUR","FLOWN","FLU","FOE","FOR","FORE","FOUL","FOUR","FOWL","FROWN","FUEL","FUN","FUR","FUSE","LENS","LONE","LORE","LOSE","LOW","NEW","NEWS","OURSELF","OWE","OWNER","ROLE","SEW","SEWN","SNORE","SOLE","SOUL","SOUR","SOW","SURF","SWORE","SWORN","WOE","WORE","WORSE","WORSEN","WREN","FLOWERS","OWLS","RUNES"]],[["BIRD","BLUE","RIDE","RULE","BUILD","BRIDE","BLUER","BLUEBIRD"],["RED","RUE","LIE","DUE","LURE","IRE","RIB","RILE","RUDE","BED","BIB","BID","BLUR","BLURB","BRED","BRIBE","BRIDLE","BRIE","BUD","BUILDER","BULB","BURIED","DELI","DIE","DIRE","DRIBBLE","DUEL","IDLE","LED","LID","LIED","LUBE","REBUILD","RID","RUB","RUBBLE","RULED"]],[["STAR","FISH","FAST","HAIR","SHIRT","SHAFT","STAIR","STARFISH"],["SAT","ART","RAT","HAT","AIR","TAR","HIT","SIT","HIS","HART","RATS","TARS","SIR","ASH","HAS","ITS","RASH","STIR","THIS","TRASH","SASH","FAR","FAT","RAFT","FAIR","FAIRS","FAITH","FIR","FIRST","FIST","FIT","FITS","HISS","RIFT","SHIFT","SIFT","SITS","STASH","STARS","HAIRS","HATS","HITS"]],[["FIRE","LIFE","RIFE","FLIES","FILES","FIRES","REELS","RIFLE","FIREFLIES"],["LIE","RISE","SIRE","SEE","SELF","IRE","SEER","RILE","SIR","ELF","FIR","EEL","ELSE","FEE","FEEL","FILE","FLEE","FLIER","FREE","FRIES","IRIS","ISLE","LIES","REEF","REEL","RELIEF","RIFF","SELFIE"]],[["WIND","MIST","TWIN","TOWN","STORM","SWORD","MINOR","SIT","DOWN","WINDSTORM"],["SON","TON","NOT","TONS","SNOT","NOR","ROW","WIN","NOW","OWN","IRON","WORN","TIN","MINT","INTO","SIN","SNOW","SORT","SOT","ION","WON","OMIT","SIR","ITS","STIR","SOW","SWORN","RID","DIM","DIRT","DORM","DOT","DROWN","INTRO","MID","MIDST","MIND","MOIST","MOST","MOW","NOD","NORM","RIM","RIND","RIOT","ROD","ROT","STOW","SWIM","TORN","TOW","TRIM","TRIO","TWO","WINDS","WISDOM","WIT","WITS","WORD","WORM","WORST","WRIST","WORDS","WORMS"]],[["RAIN","DROP","ROAD","PAIN","POND","RADIO","APRON","DRAIN","RAINDROP"],["PAN","NAP","RAN","AND","RIP","NOR","AIR","IRON","PIN","DARN","RAD","ION","OAR","RID","NOD","RIND","ROD","ADORN","AID","AIRDROP","ARID","DIP","DRIP","NIP","PAD","PAID","PAIR","PARDON","PIANO","POD","PRIOR","RAID","RAP","RAPID","ROAR"]],[["SNOW","LAKE","WAKE","WOLF","FLAKE","FALSE","FLOWS","FLAKES","SNOWFLAKE"],["LANE","LEAN","ONE","SON","NOSE","ONES","SEA","NOW","OWN","ASK","FAKE","OWL","FLOW","SELF","SLOW","LOAN","ALE","LEA","LEANS","ELAN","EON","EONS","NOES","WON","SAKE","SAFE","ELF","FEW","FLEW","FLOWN","FOE","FOWL","LENS","LONE","LOSE","LOW","NEW","NEWS","OWE","SEW","SEWN","SOLE","SOW","WOE","OWLS","ALOE","ALONE","ALSO","ANEW","ANKLE","AWE","AWOKE","ELK","FAN","FAWN","FLANK","FLASK","FLAW","FLEA","FOAL","FOLK","KALE","KNEW","KNOW","LAW","LAWN","LEAF","LEAK","LOAF","OAK","SALE","SALON","SANE","SANK","SAW","SEAL","SNAKE","SNEAK","SOAK","SOFA","SWAN","WALK","WAS","WEAK","WOKE"]],[["MOON","LION","LONG","THIN","LIGHT","NIGHT","MONTH","MOTION","MOONLIGHT"],["TON","NOT","TIN","MINT","INTO","HIT","LIT","ION","OMIT","GLINT","LINT","HILT","GLOOM","GOT","HIM","HINT","HOG","HOOT","HOT","IGLOO","LIMO","LOG","LOGO","LOOM","LOOT","LOT","LOTION","MIGHT","MOO","MOONLIT","MOTH","OIL","ONTO","THING","TOO","TOOL"]],[["SHIP","SPACE","CASE","CASH","PASS","CHASE","SPICE","SHAPE","SPACESHIP"],["SAC","APE","PEA","SEA","ICE","HIS","SHE","SEAS","PIPE","PIE","EPIC","ACE","ASH","HAS","SASH","HISS","ACHE","ACHES","APP","CAP","CAPE","CAPS","CHEAP","CHESS","CHIP","EACH","HEAP","HIP","PACE","PEACH","PHASE","SAP","SIP","SPA","CHIPS","CASES","SHIPS"]],[["SAND","LAND","LEAD","DEAL","LANE","CLEAN","DANCE","SCALE","PLANE","LANDSCAPE"],["SAC","PAN","PEN","PLAN","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","SEA","END","DEN","AND","SPACE","CASE","ALE","ALP","LEA","NAPE","PENAL","PLEA","LEANS","ELAN","DEAN","ACE","LENS","LED","PAD","SALE","SANE","SEAL","CAP","CAPE","CAPS","PACE","SAP","SPA","ACNE","ADS","ASCEND","ASPEN","CAN","CANAL","CANDLE","CANE","CLAN","CLAP","CLASP","DALE","DECAL","LACE","LACES","LAD","LANCE","LANDS","LAPS","LAPSE","LEND","PALACE","PANDA","PECAN","PEDAL","PENS","PLACE","PLACED","PLACES","PLEAD","SAD","SALAD","SANDAL","SCAN","SCANDAL","SEND","SLAP","SLED","SNAP","SPADE","SPAN","SPEND"]],[["ROCK","STAR","COST","SORT","COAT","CART","TRACK","STACK","STOCK","ROCKSTAR"],["CAT","COAST","ACT","OAT","SAT","COT","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ART","RAT","TAR","CAR","ASK","ASCOT","SOT","ACTS","COATS","RATS","TARS","OAR","ARC","ARK","CASK","RACK","SACK","SCAR","STARK","TACK","TASK","CARS","TRACKS","CARTS","SOAR","ROT","ROAR","OAK","SOAK","ACTOR","CARROT","CORK","CROAK","ROAST","SOCK","STORK","ROCKS"]],[["BOAT","LIFE","LATE","TAIL","BITE","TABLE","FABLE","FLOAT","LIFEBOAT"],["OAT","TOE","TEA","EAT","ATE","LET","TIE","LIE","TALE","TILE","BAT","LIT","LEFT","TAB","BEAT","ALE","LEA","ALT","TEAL","BIO","BOA","BET","FAT","FATE","FEAT","FETA","ELF","FOE","FIT","FILE","ALOE","FLEA","FOAL","LEAF","LOAF","LOT","OIL","ABLE","ALOFT","BAIT","BELT","BIT","BOIL","BOLT","FAIL","FELT","FLAT","FOIL","LAB","LIFT","LOBE","LOFT"]],[["BEE","BONE","BEEN","OBEY","HONE","EYE","HONEY","HONEYBEE"],["ONE","YEN","EON","BOY","BYE","EBONY","HEN","HEY"]],[["DRAG","GOLD","FOLD","ROAD","FROG","LADY","ANGRY","DRAGON","DRAGONFLY"],["RAN","RAG","AND","GRAND","NOR","LONG","LAND","LOAD","LOAN","RAY","DARN","GRAD","GRAN","NAG","RAD","RANG","OAR","LAG","FAR","FOR","NOD","ROD","ADORN","FAN","FOAL","LOAF","LOG","LAD","AGO","ALONG","ANY","DAY","DOG","DRY","FANG","FLAG","FLY","FOG","FOND","FRAY","FRY","GLAD","GLORY","GOAL","GOLF","GRAY","GROAN","LAY","LORD","OLD","ONLY","ORGAN","ROYAL","YARD","YARN","YOGA"]],[["TRUE","LURE","LEFT","FLUTE","BRUTE","BUTTER","FLYER","BUTTERFLY"],["LET","RYE","RUE","BLUE","RULE","BLUER","RUT","BET","FRET","ELF","FLU","FUEL","FUR","BLUR","LUBE","RUB","BELT","FELT","BYE","FLY","FRY","BURY","BUT","BUTLER","BUY","BUYER","BYTE","FLUTTER","FURY","LEFTY","LUTE","RELY","RUBY","TRULY","TRY","TUB","TUBE","TURF","TURTLE","UTTER","YET"]],[["PINE","PEEL","PIPE","LANE","APPLE","PLAIN","PANEL","ALPINE","PINEAPPLE"],["PAN","PEN","PLAN","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","LINE","LIE","PAIN","PIE","PIN","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN","ALIEN","LIEN","NAIL","EEL","NIP","APP","LIP","PAIL","PEEP","PILE"]],[["TALL","FARE","FELL","WATER","AFTER","LATER","ALERT","ALTER","FALL","WATERFALL"],["EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","LATE","LET","RAW","WAR","TAR","TALE","REAL","FEAR","LEFT","ALE","LEA","ERA","TARE","ALT","TEAL","EARL","AFAR","AREA","FAR","FAT","FATE","FEAT","FETA","FRET","RAFT","ELF","FEW","FLEW","AWE","FLAW","FLEA","LAW","LEAF","FELT","FLAT","ALL","ALTAR","AWARE","FALTER","FATAL","FLARE","FLATWARE","TELL","WAFER","WALL","WALLET","WEAR","WELL","WET"]],[["STAR","DUST","RUST","START","STRUT","TRUST","STATUS","STARDUST"],["SAT","ART","RAT","TAR","RATS","TARS","RAD","RUT","DART","TART","STARS","ADS","SAD","STUD","SUDS","TAUT","TRUSTS"]],[["TREE","REST","EARS","TRUE","RATE","TEAR","EATER","TEASE","EASTER","TREASURE"],["SAT","SET","EAR","TEA","ART","ARE","RAT","EAT","ATE","SEA","STAR","EAST","SEAT","USE","RUE","TAR","STARE","STEER","ERASE","SURE","SUE","SEE","EASE","RUST","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","SUET","RUT","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES","RUSE","USER","ARREST","ERASER","RARE","REAR","REUSE"]],[["LAND","ROAD","LOAD","LOAN","GOLD","BOND","BRAND","GRAND","DRAGON","LONGBOARD"],["RAN","RAG","AND","DRAG","NOR","BARN","BOAR","ROB","BAN","BAR","LONG","DARN","GRAD","GRAN","NAG","RAD","RANG","BARON","BOA","BORN","BRA","BRAN","NAB","OAR","ORB","LAG","NOD","ROD","ADORN","LOG","LOGO","LAD","LAB","AGO","ALONG","DOG","GLAD","GOAL","GROAN","LORD","OLD","ORGAN","BAD","BAG","BALD","BAND","BANG","BLAND","BLOG","BLOOD","BOARD","BOLD","BOON","BRAG","BROAD","BROOD","DOOR","DROOL","GOOD","GRAB","LABOR","LAGOON"]],[["SAIL","FISH","HALF","LASH","FAIL","FLASH","SAILFISH"],[]],[["COAT","LINE","TAIL","TALE","COIN","STONE","SCALE","COASTLINE"],[]],[["SHIP","CHIP","RISK","WIRE","CREW","WISH","PRICE","SHIPWRECK"],[]],[["SAND","SEAL","TIDE","LAND","LEAN","STAND","ISLAND","TIDELANDS"],[]],[["SNOW","FALL","LOAN","FLOW","SLOW","LAWN","SWAN","SNOWFALL"],[]],[["RING","STAR","SING","NAIL","RAIL","TRAIL","GIANT","STARLING"],[]],[["FIRE","SIDE","RIDE","DEER","SEED","RISE","FRIED","DESIRE","FIRESIDE"],[]],[["MOON","BEAM","BONE","NAME","MEAN","BOOM","MOAN","BANE","MOONBEAM"],[]]],dailyPool=[[["BAT","TAB","TEA","BEAT","TABLE"],["EAT","ATE","LATE","LET","TALE","ALE","LEA","ALT","TEAL","BET","ABLE","BELT","LAB"]],[["SUN","RAY","RUN","RAYS","SUNRAY"],["RAN","URN","RUNS","URNS","ANY","YARN","SAY"]],[["EAT","TEA","LATE","TALE","LEAN","PETAL","PLATE","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","PANEL","TEN","NET","ATE","ANT","PLANT","PAT","PET","LET","TAP","TAN","PLEAT","NEAT","LENT","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["ICE","PIE","SPICE","PRICE","PRECISE"],["RICE","RIP","RIPE","RISE","SIRE","SEE","EPIC","IRE","PER","PIER","SEER","SIR","SIP","CREEP","CREPE","CRIES","CRISP","PEER","PIECE","PIERCE","RECIPE","SEEP","SPIRE","SPREE"]],[["PIN","PEN","PINE","SPIN","SPINE","SNIPE"],["SIN","PIE","SINE","NIP","SIP","PENS","PINES","SNIP"]],[["AIR","RAIN","TRAIN","GRAIN","RATING"],["ART","RAT","ANT","TAN","RAN","RAG","TAR","TIN","GIANT","TAG","RING","GAIN","GRAN","NAG","RANG","ANTI","GAIT","GNAT","GRANT","GRIN","GRIT","RANT","RIG","TANG"]],[["RED","RIDE","RIVER","DRIVER"],["IRE","DIE","DIRE","RID","DIVE","DIVER","DRIVE","RIDER"]],[["CAT","CAR","CART","TRACK","RACKET"],["ACT","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","TAR","RACE","CARE","ERA","TARE","ACE","ACRE","ARC","ARK","CAKE","CATER","CRATE","CREAK","RACK","RAKE","REACT","TACK","TAKE","TAKER","TEAK","TRACE","TREK"]]],areas=["Pine Valley","Amber Falls","Frost Peak","Twilight Ridge","Moonlit Pass","Honeywood","Glacier Lake","Coral Cliffs","Orchid Hills","Aurora Reach","Beacon Bay","Starlit Grove"];
@@ -119,6 +133,15 @@ else{r(top,x+1,y+2,1,2);r(trim,x+w-2,y+3,1,2);if(w>6)r(top,x+w-4,y+2,1,1)}
 function drawFox(ctx,x,y,id,t,moving){
 let [,,o,d,r,w]=goods[id],inks={o,d,r,w,k:'#20203b',p:'#ffbe84'};
 let sprite=['       d    d  ','       do  od  ','       opoopo  ','       oooooo  ','       oowokw  ',' ww   dowwwwwk ',' wwo  rrrrrr   ','  woodoooow    ','   ddooooow    ','     dd  dd    ','     kk  kk    '];
+
+if(ctx===c){
+ ctx.fillStyle='#391f32'
+ sprite.forEach((row,j)=>[...row].forEach((a,i)=>{
+ if(!inks[a])return
+ let X=x+i*2-14+(j>=9&&moving?Math.round(Math.sin(t*17)*(i<8?2:-2)):0),Y=y+j*2-21+(i<5?Math.round(Math.sin(t*4)):0)
+ ctx.fillRect(X-1,Y,4,2);ctx.fillRect(X,Y-1,2,4)
+ }))
+}
 sprite.forEach((row,j)=>[...row].forEach((a,i)=>{
 if(!inks[a])return;ctx.fillStyle=a==='k'&&j===4&&t%5<.12?o:inks[a];
 ctx.fillRect(x+i*2-14+(j>=9&&moving?Math.round(Math.sin(t*17)*(i<8?2:-2)):0),y+j*2-21+(i<5?Math.round(Math.sin(t*4)):0),2,2)}))
@@ -591,7 +614,7 @@ function frame(ms){
 if(ms-lastTick>30000){refreshEvent();lastTick=ms;if(active&&!box.open)expired()}
 renderBay(ms/1000);
 let dt=Math.min(60,ms-prev);prev=ms;let t=ms/1000;
-let W=Math.max(238,Math.round(cv.clientWidth/cv.clientHeight*132));if(cv.width!==W){cv.width=W;cv.height=132}
+let W=Math.max(184,Math.round(cv.clientWidth/cv.clientHeight*154));if(cv.width!==W){cv.width=W;cv.height=154}
 let world=n<0?3:Math.floor(n/4),zone=[0,1,2,3,4,0,2,1,3,4,1,4][world],[sky,haze,far,near,pine,grass]=[
 ['#59bdd6','#ffedb0','#76abb3','#458899','#185764','#8dc954'],
 ['#fa9572','#ffe5a0','#ca7e6b','#8e5562','#673949','#f2a441'],
@@ -621,36 +644,71 @@ if(world===11)for(let i=0;i<7;i++){let p=(t*.13+i*.23)%1,x=(i*73)%W-75+p*150,y=4
 for(let i=0;i<4;i++){let px=(i*173+13+t*2.4)%(W+86)-46;R('#fff7ec32',px,60+i*4,67,2);R('#ffeaca29',px-15,62+i*4,94,1)}
 function fir(x,y,h){R('#483943',x-1,y-h,3,h);for(let j=0;j<3;j++){for(let k=0;k<h*.43;k+=2){let a=Math.floor(k*.48+j);R(pine,x-a,y-h+k+j*h*.22,a*2+1,2);R(zone===2?'#d8edffbb':'#a0d5ab44',x-a,y-h+k+j*h*.22,a*.72+1,2)}}}
 for(let x=0;x<W;x+=6)fir(x,102,15+Math.floor(9*Math.sin(x)+8*Math.cos(x*.05)));
-let lake=c.createLinearGradient(0,104,0,132);lake.addColorStop(0,zone>2?'#736699':'#3da4b4');lake.addColorStop(1,zone>2?'#242f5e':'#104666');R(lake,0,104,W,28);
-for(let j=0;j<25;j++){let len=3+Math.sin(t*2+j*23)*3+j*.45;R('#ffeaae88',B-31-len+Math.sin(j*2+t)*5,106+j,len*2,1)}R('#62bdc3',0,104,W,3);
-for(let i=0;i<W/4;i++)R('#99eee888',(i*73+t*9)%W,108+i*17%24,3+i%12,1);
+let lake=c.createLinearGradient(0,104,0,154);lake.addColorStop(0,zone>2?'#736699':'#3da4b4');lake.addColorStop(1,zone>2?'#242f5e':'#104666');R(lake,0,102,W,52);
+for(let j=0;j<47;j++){let len=3+Math.sin(t*2+j*23)*3+j*.31;R('#ffeaae88',B-31-len+Math.sin(j*2+t)*5,106+j,len*2,1)}R('#62bdc3',0,104,W,3);
+for(let i=0;i<W/3;i++)R('#99eee888',(i*73+t*9)%W,108+i*17%46,3+i%12,1);
 if(world===10)for(let j=0;j<3;j++){let x=(t*5+j*115)%W,y=111+j*7;R('#472d53',x-8,y,17,2);R('#fff1d3',x,y-14,1,14);for(let k=0;k<10;k++)R('#ffe2aa',x+1,y-12+k,k*.7,1)}
 for(let s of [-1,1]){
 let edge=s<0?L:B;
 for(let x=0;x<L+3;x+=12)fir(edge+s*(29+x),85,24+Math.floor(16*Math.sin(x)+x%25));
-for(let y=85;y<132;y+=4){let v=edge+s*Math.floor((y-85)*.43+Math.sin(y)*2);R('#393448',s<0?0:v,y,s<0?v:W-v,4);R('#70505a',v+(s<0?-9:0),y,9,4)}
-R('#58d6df',edge+(s<0?-11:3),91,8,41);for(let j=0;j<6;j++)R('#c4fff6',edge+(s<0?-11:3)+j%3*3,92+(j*13+t*44)%37,1,6);
+for(let y=85;y<154;y+=4){let v=edge+s*Math.floor((y-85)*.43+Math.sin(y)*2);R('#393448',s<0?0:v,y,s<0?v:W-v,4);R('#70505a',v+(s<0?-9:0),y,9,4)}
+R('#58d6df',edge+(s<0?-11:3),91,8,56);for(let j=0;j<6;j++)R('#c4fff6',edge+(s<0?-11:3)+j%3*3,92+(j*13+t*44)%51,1,6);
 R('#45644b',s<0?0:B,84,L+1,7);R(grass,s<0?0:B,83,L+1,4);
 for(let i=0;i<8;i++)R(i%2?'#fff8da':'#ffbd3b',edge+s*(23+i*7),81-i%3,2,3)}
-for(let q of [L-20,B+23]){
+for(let q of [L-29,B+29]){
 R('#452f42',q-1,65,2,19);R('#a66447',q,65,1,18);
 circle('#ffcc5333',q,65,7);circle('#ffb93844',q,65,5);
 R('#482e40',q-3,61,7,8);R('#ffab44',q-2,62,5,5);R('#fff6b1',q-1,62,3,4);R('#513b48',q-4,60,9,2);R('#714d50',q-2,58,5,2)}
-R('#563846',B+18,54,2,29);R('#fff4bd',B+17,52,4,3);
-for(let i=0;i<15;i++)R('#ff5941',B+20+i,56+Math.sin(t*4+i*.3),1,10-i*.55);
+R('#563846',B+25,54,2,29);R('#fff4bd',B+24,52,4,3);
+for(let i=0;i<15;i++)R('#ff5941',B+27+i,56+Math.sin(t*4+i*.3),1,10-i*.55);
 for(let i=0;i<24;i++){let px=(i*59+t*2)%W,py=53+(i*17)%47+Math.sin(t+i)*3;c.globalAlpha=.48+.45*Math.sin(i+t*1.8);if(zone>2)circle('#ffeb7b44',px,py,2);R(zone===2?'white':'#fff6a3',px,py,1,1)}c.globalAlpha=1;
 if(zone===2||world===8||world===5)for(let j=0;j<32;j++){
 let px=(j*59+Math.sin(t+j)*5+W)%W,py=(j*31+t*(4+j%6))%130;
 R(zone===2?'#ffffffbd':world===8?'#ffbfe1cc':'#ffe887cc',px,py,zone===2?1:2,1)}
 let speed=dt*total/2350;walk=Math.min(built,walk+speed);let dx=span/total;
-for(let side of [L,B]){R('#654339',side-1,76,3,17);R('#d09b63',side-1,76,3,3)}
-for(let k=0;k<walk*dx;k++){let ratio=k/span,rope=76+5*Math.sin(Math.PI*ratio);
-R('#714331',L+k,rope,1,2);R('#f3c084',L+k,rope,1,1);if(k%13===0)R('#855739',L+k,rope+1,1,83-rope)}
-for(let i=0;i<total;i++){let x=L+dx*i;if(i>=walk){R('#ffffff88',x+1,84,Math.max(1,dx-2),1);continue}
-let y=83-Math.max(0,1-walk+i)*6;board(c,x,y,dx,state.bridge)}
+
+const [,,dark,wood,gold,trim]=goods[state.bridge],ink='#34283b';
+const arch=u=>Math.round(6*Math.sin(Math.PI*Math.max(0,Math.min(1,u/span))));
+const rail=u=>52+Math.round(15*Math.sin(Math.PI*u/span));
+let end=Math.round(walk*dx);
+for(let sign of [-1,1]){
+ let edge=sign<0?L:B;
+ for(let j=0;j<5;j++){
+ let px=edge+sign*7+Math.sin(t*2+j)*6,py=146+j%3*2
+ R('#87ebeb',px-6,py,12,1);R('#d6fff4',px-3,py-1,6,1)
+ R('#c4fff9',px,145-(j*5+t*13)%7,1,2)}
+ for(let j=0;j<26;j++)R('#ffde873f',edge-3+Math.sin(j*7+t*2)*3,109+j,4+j%6,1)
+ for(let j=0;j<13;j++){let w=6-Math.floor(j/5);R(ink,edge-w,91+j,2*w+1,1);R(wood,edge-w+1,91+j,w,1)}
+ for(let j=0;j<14;j++){R(ink,edge-sign*j,102-j,3,3);R(wood,edge-sign*j,102-j,2,1)}
+}
+for(let u=0;u<span;u++){
+ let x=L+u,y=rail(u),z=83-arch(u)
+ R(ink,x,y,1,3);R(u%5===0?trim:gold,x,y,1,1);R(wood,x,y+1,1,1)
+ if(u%10===5){R('#382536af',x,y+2,1,z-y+5);R(gold,x-1,y,3,2);R(trim,x-1,y+2,3,1)}
+ R('#282139',x,z+6,1,2);R(u%5?wood:gold,x,z+6,1,1)
+ if(u>=end&&u%6<3)R('#fff6bdad',x,z+1,1,1)
+ if(u<end)R('#10264248',x,110+arch(u)*.4,1,3+Math.sin(u*.3+t))
+}
+for(let edge of [L,B]){
+ R(ink,edge-4,49,9,45);R(dark,edge-3,49,7,43);R(wood,edge-3,49,4,42);R(gold,edge-3,49,1,40)
+ for(let h of [51,54,74,77,89]){R(ink,edge-5,h,11,3);R(gold,edge-4,h,9,1);R(trim,edge-4,h+1,9,1)}
+ circle('#ffcd5126',edge,43,12);circle('#ffb83e48',edge,43,8)
+ R(ink,edge-4,39,9,11);R('#ff9436',edge-3,40,7,8);R('#ffeb79',edge-2,40,5,7);R('#fffad2',edge-1,41,3,5)
+ for(let j=0;j<4;j++)R(ink,edge-j-1,35+j,3+j*2,1)
+ R(gold,edge,34,1,2);R(wood,edge-5,38,11,1)
+}
+for(let i=0;i<Math.ceil(walk);i++){
+ let start=Math.round(dx*i),stop=Math.round(dx*(i+1)),w=stop-start,x=L+start,y=83-arch(start+w/2)-Math.round(6*Math.max(0,1-walk+i))
+ R(ink,x,y-1,w,11);R(dark,x,y,w-1,9);R(wood,x,y,w-1,6);R(gold,x,y,w-1,2)
+ R(trim,x,y+5,w-1,1);R(wood,x,y+8,w,1)
+ if(w>=4){R(gold,x+1,y+3,1,1);R(dark,x+1,y+4,1,1)}
+ if(w>=7){R(trim,x+3,y+3,w-5,1);R(gold,x+w-2,y+3,1,1)}
+ if(i%3===0){R(ink,x,y+6,2,4);R(gold,x,y+7,1,1)}
+}
+if(end>0&&end<span){let h=82-arch(end);R('#fff3a9',L+end-2,h,2,9);for(let j=0;j<4;j++)R(gold,L+end+Math.sin(j*8+t)*3,h-(j*3+t*9)%10,1,1)}
 if(walk<total)arrival=0;else arrival+=dt;
 let moving=walk<built||(walk===total&&arrival<200);
-let x=L-10+walk*dx+Math.min(1,arrival/200)*20,y=82-(moving?Math.abs(Math.sin(t*15))*3:0);
+let x=L-10+walk*dx+Math.min(1,arrival/200)*20,y=82-arch(x-L)-(moving?Math.abs(Math.sin(t*15))*3:0);
 drawFox(c,Math.round(x),Math.round(y),state.fox,t,moving);
 if(moving||arrival>0&&arrival<600)for(let i=0;i<10;i++){let p=(i*.37+t*1.6)%1;R('#fff5ac',x-9+Math.cos(i*8)*p*18,y-3-18*p,2-p,2-p)}
 if(active){
@@ -672,4 +730,15 @@ celebrate(1-festival/4800,W)}
 if(locked&&!finished&&festival===0&&arrival>600&&!box.open&&!guide.open)complete();
 requestAnimationFrame(frame)}
 $('saveWarning').hidden=local;refreshEvent();load(state.current);firstGuide('welcome');requestAnimationFrame(frame);
+
+if(typeof ResizeObserver!=='undefined'){
+ const stageView=document.querySelector('section'),actions=document.querySelector('nav')
+ const fit=()=>{
+ let room=window.innerHeight-(actions.getBoundingClientRect().bottom-stageView.offsetHeight)-parseFloat(getComputedStyle(document.body).paddingBottom)-10
+ stageView.style.maxHeight=Math.max(154,Math.floor(room))+'px'
+ }
+ const observe=new ResizeObserver(fit)
+ for(let el of [$('slots'),wheel,actions,document.querySelector('header')])observe.observe(el)
+ window.addEventListener('resize',fit);fit()
+}
 </script></html>

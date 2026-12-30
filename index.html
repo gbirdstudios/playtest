@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#10121b"><title>G-Bird Studios | Playtest Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8f7ef;background:radial-gradient(ellipse at top,#252538,#0e101a 72%) fixed;font:16px system-ui,sans-serif}main{max-width:1040px;width:90%;margin:auto;padding:32px 0}header,footer,.line{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #ffffff24;padding-bottom:22px;font-weight:900;letter-spacing:1px}header svg{width:42px;vertical-align:middle;margin-right:10px}small{color:#ffc076;font-size:12px;letter-spacing:2px;font-weight:750}h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.055em;margin:48px 0 28px}h1 span{color:#ff9947}section{display:grid;grid-template-columns:1fr 1fr;gap:24px}a{display:block;text-decoration:none;color:inherit;background:#1c1f2e;border:1px solid #ffffff1f;border-radius:22px;overflow:hidden;transition:.2s;--accent:#8de3bd}a+a{--accent:#ffb175}a:hover,a:focus-visible{transform:translateY(-4px);border-color:var(--accent)}canvas{width:100%;image-rendering:pixelated;display:block}article{padding:24px}article small{color:var(--accent)}h2{margin:10px 0 0;font-size:clamp(26px,3.5vw,34px);letter-spacing:-.04em}p{line-height:1.5;color:#c0c3d6;margin:8px 0 22px;min-height:3em}b{display:block;text-align:center;color:#121725;border-radius:12px;background:var(--accent);padding:14px}footer{color:#a9abc1;font-size:14px;margin-top:26px;line-height:1.55}footer a{display:none}@media(max-width:760px){section{grid-template-columns:1fr}main{max-width:490px;padding:18px 0}header{font-size:13px;padding-bottom:15px}header svg{width:30px;margin-right:6px}small{font-size:10px}article{padding:16px}h1{margin:24px 0 18px}h2{margin-top:4px}p{min-height:auto;margin:4px 0 16px}footer{margin-bottom:28px}}
+</style><main><header><div><svg viewBox="0 0 46 34" fill="#ff9746"><path d="M0 2h24l8 8H9zm9 12h17l8-8h11L19 32 9 22h12l3-3H14z"/></svg>G-BIRD STUDIOS</div><small>PLAYTEST</small></header>
+<h1>Pick your game<span>.</span></h1>
+<section><a href="wordbound.html"><canvas width=240 height=104 id=woods></canvas><article><div class=line><small>WORD PUZZLE</small><small>V0.6</small></div><h2>Wordbound</h2><p>Swipe letters to build a bridge, guide your fox across and decorate your island.</p><b>Play Wordbound</b></article></a>
+<a href="descent.html"><canvas width=240 height=104 id=mine></canvas><article><div class=line><small>ACTION</small><small>V0.3</small></div><h2>Endless Descent</h2><p>Drop into the mine, dodge danger and fight your way deeper for gold.</p><b>Play Endless Descent</b></article></a></section>
+<footer>Progress saves in this browser. Use Back to switch games.</footer></main>
+<script>
+let c=document.getElementById('woods').getContext('2d')
+function r(a,x,y,w,h){c.fillStyle=a;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function disk(a,x,y,d){for(let k=-d;k<=d;k++){let m=Math.round(Math.sqrt(d*d-k*k));r(a,x-m,y+k,m*2+1,1)}}
+function sky(a,b){let g=c.createLinearGradient(0,0,0,104);g.addColorStop(0,a);g.addColorStop(1,b);r(g,0,0,240,104)}
+sky('#49b0c6','#ffedb9');disk('#ffe799',165,28,17)
+for(let i=0;i<6;i++)r('#fff9dc88',i*51-19,i%2*9+14,37,3)
+for(let i=0;i<240;i++){let h=44+Math.sin(i/16)*13+Math.cos(i/7)*7;r('#69989f',i,h,1,85);if(h<32)r('#ffedcf',i,h,1,32-h);r('#397978',i,58+Math.sin(i/19)*11,1,52)}
+r('#258b9f',0,78,240,26)
+for(let i=0;i<48;i++)r('#7edbd8',i*43%240,79+i*13%25,9,1)
+for(let j of [0,185]){for(let y=0;y<31;y++)r('#614547',j?j+y:0,73+y,60,1)
+r('#97ce63',j,70,60,6)}
+for(let x of [1,20,28,215,235])for(let j=0;j<3;j++)for(let k=0;k<23;k++)r(['#14494b','#186052','#247860'][j],x-k/2,48-j*11+k-10*(x%2),k+1,2)
+for(let i=0;i<9;i++){r('#894325',58+i*14,71,13,8);r('#ffba5d',58+i*14,70,13,4)}
+r('#664537',197,42,2,28);for(let i=0;i<16;i++)r('#fa5434',199+i,42,1,13-i*.7)
+;['       o   o','       oo oo','       ooooo',' w     oowkw',' ww   oowwww','  woooorrro','   oooooow','    k   k'].forEach((s,j)=>[...s].forEach((v,i)=>{if(v!=' ')r(({o:'#ff7827',w:'#fff5dc',k:'#261d2a',r:'#c82721'})[v],64+i*3,46+j*3,3,3)}))
+c=document.getElementById('mine').getContext('2d');sky('#18152e','#c55652')
+for(let j=0;j<4;j++)for(let i=0;i<240;i++){let h=31+j*20+Math.sin(i/13+j)*13+Math.sin(i/5)*6;r(['#372046','#57274b','#8d3849','#ff7336'][j],i,h,1,110)}
+for(let i=0;i<240;i++)r('#100f24',i,0,1,5+Math.abs(Math.sin(i*.146))*12+Math.max(0,50-Math.min(i,240-i)))
+for(let [x,y,w] of [[0,59,80],[151,79,89],[62,98,67],[189,40,51]]){r('#17142b',x,y,w,11);r('#e66037',x,y,w,3);for(let i=0;i<w-5;i+=8)r('#452142',x+i,y+4,7,4)}
+for(let i=0;i<40;i++)r('#ffbf5b',i*61%240,i*19%104,1,2)
+for(let i=0;i<4;i++){disk('#ce6324',133+i*12,50+i*5,4);disk('#ffd34d',133+i*12,49+i*5,3);r('#fff6b3',132+i*12,47+i*5,2,3)}
+for(let i=0;i<23;i++)r('#ff3923',74+i,30+i*.35+2*Math.sin(i/4),1,4)
+r('#181632',95,22,20,16);r('#928ebf',96,21,18,7);r('#f3dddc',97,21,15,2);r('#ffd471',106,30,8,2);r('#f34728',94,36,20,5);r('#19182a',96,41,15,11);r('#7976aa',103,41,9,6);r('#181020',89,48,9,6);r('#171629',108,51,6,6)
+for(let i=0;i<18;i++)r('#fff5c5',116+i,41-i,3,5);r('#ffac3f',111,39,12,3)
+</script>

@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.7.1 · G-Bird Studios</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wordbound 0.8.0 · G-Bird Studios</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102539;color:#fff6d9;font:600 16px system-ui,sans-serif;text-align:center;user-select:none}button{color:inherit;background:#23445a;border:none;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:0 3px #091f30;touch-action:manipulation}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}
 header,.row,nav{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(94%,560px)}header{height:62px}header button{padding:8px 13px;font-size:20px}h1{font:1000 23px system-ui;letter-spacing:-1px;margin:0}em{color:#ffbf50;font-style:normal}#cash{display:flex;align-items:center;gap:6px;color:#ffda77}i{display:inline-block;width:17px;height:17px;background:#ef9225;border:3px solid #ffd563;border-radius:50%;box-shadow:0 2px #974e20,inset 2px 1px #ffb72f;vertical-align:-2px}
@@ -80,14 +80,29 @@ body #wheel,body.late #wheel,body.expert #wheel{width:min(67vw,29svh,320px);min-
 #slots{min-height:32px}
 @media(max-height:750px){body section,body.late section,body.expert section{height:31svh}header{height:48px}nav button{padding:10px 3px}#slots{gap:6px 9px}}
 @media(min-width:800px) and (min-height:600px){body{max-width:1120px;margin:auto}body section,body.late section,body.expert section{height:38svh}}
+
+.petHead,.petLinks{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.petHead{margin:6px 0 10px}.petHead h2{font-size:20px;margin:0}.petHead span,.petHead strong{color:#ffda84;font-size:15px}.petHead small{color:#b1e8d9;font-size:12px}
+#petScene{width:100%;height:auto;border-radius:14px;margin:8px auto}
+.petGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 5px}
+.petGrid button{background:#24495e;border:2px solid transparent;color:#fff4cc;margin:0;padding:3px 0 7px;font-size:13px;border-radius:12px}
+.petGrid button[aria-pressed=true]{border-color:#ffce72;background:#34636a}
+.petGrid canvas{width:100%;height:auto;max-width:82px;margin:auto}
+.petGrid small{display:block;font-size:11px;color:#aae6dd;margin-top:2px}
+#takePet,#companions{width:100%;min-height:44px;margin:14px 0 4px}
+.petLinks button{font-size:13px;color:#bee7ee;background:transparent;box-shadow:none;margin:0}
+#petShortcut{position:absolute;top:6px;left:8px;padding:4px 9px;display:flex;align-items:center;gap:4px;font-size:12px;color:#ffdc91;background:#132d42ec;border:1px solid #84b5b6;border-radius:13px}
+#petShortcut canvas{width:32px;height:24px}
+@media(max-width:400px){#petShortcut span{display:none}#petShortcut{padding:6px}}
+@media(max-height:700px){#petScene{max-height:95px}.petGrid canvas{max-width:60px}}
 </style>
 <header><button id=menu aria-label="Level menu">☰</button><h1>WORD<em>BOUND</em></h1><button id=music aria-label="Toggle music">♫</button><button id=cash aria-label="Coin shop">Shop <i></i><span id=coins></span></button></header>
-<section><canvas id=art></canvas><div id=place></div><button id=secret hidden></button></section>
+<section><canvas id=art></canvas><button id=petShortcut aria-label="Choose companion"><canvas width=40 height=30 id=petBadge></canvas><span>Pets</span></button><div id=place></div><button id=secret hidden></button></section>
 <div class=row><span id=level></span><button id=skip>Skip round</button><div id=track><div id=bar></div></div><span id=count></span></div>
 <div id=slots></div><div id=msg role=status></div><div id=word></div>
 <div id=wheel><svg viewBox="0 0 300 300"><polyline id=line fill=none stroke="#ffc251" stroke-width=13 stroke-linecap=round stroke-linejoin=round /></svg><button id=mix aria-label="Shuffle letters">⟳</button></div>
 <nav><button id=clear>Clear</button><button id=submit class=gold>Submit</button><button id=hint>Hint <i></i> 10</button></nav>
-<div class=dock><button id=atlas>World map</button><button id=island>My island</button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.7.1</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog>
+<div class=dock><button id=atlas>World map</button><button id=island>My island</button></div><button id=how>How to play</button><button id=extras>Bonus words</button><p hidden role=alert id=saveWarning style="color:#ffdc91">Saving unavailable. Check browser storage before playing.</p><footer>G-BIRD STUDIOS · 0.8.0</footer><dialog id=box></dialog><dialog id=guide aria-labelledby=guideTitle></dialog>
 <script>
 const $=id=>document.getElementById(id),wheel=$('wheel'),box=$('box'),say=s=>$('msg').textContent=s;
 const puzzles=[[["CAT","COAT","COAST"],["ACT","OAT","SAT","COT","COST","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ASCOT","SOT","ACTS","COATS"]],[["PAN","PEN","PLAN","LANE","PLANE"],["NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN"]],[["ONE","TEN","TONE","NOTES","STONE"],["SON","NET","SET","TON","TOE","NOT","NEST","SENT","NOSE","TONS","NOTE","ONES","TENS","TOES","SNOT","ONSET","NETS","SOT","EON","EONS","STENO","NOES"]],[["EAR","TEA","HEAT","TEAR","HEART"],["ART","ARE","RAT","EAT","ATE","HAT","HER","HARE","RATE","HATE","HEAR","EARTH","TAR","ERA","HART","HATER","TARE","THE"]],[["ANT","NET","LATE","PLANT","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","TEN","TEA","EAT","ATE","PAT","PET","LET","TAP","TAN","PLATE","PLEAT","NEAT","LENT","TALE","PETAL","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["SEA","ARM","TEAM","STAR","MASTER","STREAM"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","MAT","MEAT","MATE","TAME","EAST","SEAT","REST","STEM","STEAM","SMART","TEAMS","TAR","STARE","EARS","ERA","TARE","ASTER","ERAS","MARE","MART","MAST","MATES","MESA","MET","RAM","RAMS","REAM","SAME","SATE","SEAM","SEAR","SMEAR","TAMER","TEAS","TERM","TRAM","MATS","RATS","MEATS","EATS","TAMES","TEARS","MARS","ARMS","MARES","TARS","RATES"]],[["RED","END","READ","GEAR","DANGER","GARDEN"],["EAR","ARE","AGE","DEN","RAN","RAG","AND","NEAR","DEAR","DARE","DRAG","RAGE","GRADE","RANGE","ANGER","GRAND","ERA","AGED","DARN","DEAN","EARN","DREG","GANDER","GRAD","GRAN","NAG","NERD","RAD","RANG","RANGED","REND"]],[["SUN","SET","NEST","TUNE","SUNSET"],["TEN","NET","SENT","TENS","USE","NUT","TUN","SUES","TUNES","NUTS","NETS","UNSET","SUE","SETS","STUN","SUET","USES","SUNS"]],[["CUP","PET","RICE","TRIP","PRICE","PICTURE"],["CUT","PUT","TIE","RIP","TIP","ICE","CURE","PURE","TIRE","RIPE","TRUE","TRUCE","ERUPT","RUE","PIE","CITE","CREPT","CUE","CURT","CUTE","CUTIE","EPIC","IRE","PER","PERT","PIER","PIT","PRECUT","RITE","RUT","TIC","TIER","TRIPE"]],[["JOY","RUN","ONE","YOUR","ENJOY","JOURNEY"],["RYE","URN","YEN","NOR","ORE","RUE","JURY","JOE","RUNE","EON","EURO","JOEY","OUR","ROE","YORE","YOU"]],[["RAIN","BOW","AIR","BARN","BRAIN","RAINBOW"],["RAN","NOR","ROW","BOAR","ROB","RAW","WIN","NOW","OWN","BAN","WAR","BAR","IRON","BROWN","WORN","BARON","BIN","BIO","BOA","BORN","BRA","BRAN","BRAWN","BROW","ION","NAB","NIB","OAR","ORB","RIB","ROBIN","WARN","WON"]],[["STAR","ART","EAST","TREE","EATER","EASTER"],["SAT","SET","EAR","TEA","TEAR","ARE","RAT","EAT","ATE","RATE","SEA","SEAT","REST","TAR","TEASE","STARE","STEER","ERASE","SEE","EARS","EASE","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES"]],[["MAN","TIN","MINT","UNIT","MOUNT","NATION","MOUNTAIN"],["OAT","TON","NOT","ANT","TAN","MAT","NUT","TUN","AIM","OUT","MAIN","INTO","AUTO","AMOUNT","UNION","ION","AMINO","ANOINT","ANTI","ATOM","AUNT","INN","MOAN","MOAT","NOUN","NUN","OMIT","TUNA","UNTO"]],[["RAT","LINE","RAIN","GIANT","TRAIN","ANGLE","TRIANGLE"],["LANE","LEAN","TEN","NET","EAR","TEA","TEAR","ART","ARE","EAT","ATE","RATE","ANT","LATE","LET","TAN","NEAT","LENT","GEAR","AGE","RAN","RAG","NEAR","RAGE","RANGE","ANGER","TIE","TIRE","AIR","TAR","TIN","TAG","LIE","LEG","RING","TALE","REAL","GAIN","TILE","GATE","GREAT","LEARN","ALERT","TRAIL","TRIAL","TINGLE","LIT","TAIL","GIRL","LATER","ALTER","GRAIN","RATING","ALE","LEA","ELAN","ERA","TARE","ALT","ANTE","TEAL","EARN","GRAN","NAG","RANG","IRE","RITE","TIER","ANTI","AGENT","AGILE","ALIEN","ALIGN","ANGEL","ANGLER","ANTLER","EARL","EATING","ENTAIL","GAIT","GALE","GARNET","GEL","GELATIN","GENT","GET","GLARE","GLEAN","GLEN","GLINT","GNAT","GRAIL","GRANITE","GRANT","GRATE","GRIN","GRIT","INERT","INTEGRAL","INTER","IRATE","LAG","LAIR","LARGE","LIAR","LIEN","LINEAR","LINER","LINGER","LINT","LITER","NAIL","RAIL","RANT","REGAL","REIGN","REIN","RENT","RENTAL","RETAIL","RETAIN","RETINA","RIG","RILE","RINGLET","TAGLINE","TANG","TANGLE","TIGER","TINGE","TRIAGE"]],[["SEA","CAT","BAKE","BACK","STACK","TRACK","BRACKET","BRACKETS"],["ACT","SAT","CAST","CATS","SCAT","SAC","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","CAR","BAT","CART","RACE","CARE","BEAR","EARS","ASK","STEAK","BREAK","BASKET","BREAKS","BAKER","BEAST","BRAKE","CASE","TAB","BEAT","RACKET","ACTS","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ACE","ACRE","ARC","ARK","BACKER","BACKREST","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRACE","BRAT","CAB","CAKE","CASK","CASKET","CASTER","CATER","CRAB","CRATE","CREAK","CREST","RACK","RAKE","REACT","RECAST","SABER","SACK","SAKE","SCAR","SCARE","SECT","SETBACK","SKATE","SKATER","STAKE","STARK","STREAK","TACK","TAKE","TAKER","TAKES","TASK","TEAK","TRACE","TREK","RACES","CARES","CARS","TRACKS","BEARS","BAKES","BATS","CARTS","CRABS","TREKS"]],[["SUN","SIN","RISE","SURE","RINSE","NURSE","SUNRISE"],["USE","SUES","RUN","URN","RUE","RUNE","SIRE","RUIN","SUE","USES","SUNS","IRE","REIN","INSURE","ISSUE","RESIN","RISEN","RUSE","SINE","SINUS","SIR","SIREN","USER","RUNS","URNS","RUINS","SINS","RUNES"]],[["VAN","RED","TREE","TUNE","EVENT","NATURE","VENTURE","ADVENTURE"],["TEN","NET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","ANT","TAN","NEAT","END","READ","DEN","RAN","AND","NEAR","DEAR","DARE","NUT","TUN","TRUE","RUN","URN","RUE","RUNE","EATER","TAR","DUE","DEER","TURN","DATE","EVER","UNDER","TRADE","TREND","AVERT","ERA","TARE","ANTE","DARN","DEAN","EARN","NERD","RAD","REND","RUT","TEE","AUNT","TUNA","RANT","RENT","ADVENT","AVENUE","DART","DAUNT","DENT","DETER","DUET","DUNE","DUVET","EARNED","EATEN","ENDURE","ENTER","EVADE","EVE","EVEN","NEED","NERVE","NEVER","RATED","RAVE","RAVEN","REED","RUDE","TAVERN","TEEN","TEND","TENDER","TENURE","TREAD","TUNDRA","TUNER","TURNED","UNREAD","VANE","VEER","VENT","VENUE","VET","VETERAN"]],[["ART","AIR","SALT","STAR","LIGHT","RIGHT","STRAIGHT","STARLIGHT"],["SAT","RAT","HAT","RAG","TAR","TAG","TRAIL","TRIAL","HIT","SIT","LIT","HIS","GAS","LAST","TAIL","SAIL","LIST","GIRL","HAIR","SIGHT","TIGHT","START","SHIRT","STAIR","HART","ALT","RATS","TARS","GAIT","GRAIL","GRIT","LAG","LAIR","LIAR","RAIL","RIG","SIR","ALIGHT","ARTIST","ASH","GIRTH","GRITS","HAIL","HALT","HAS","HILT","ITS","LASH","RASH","RIGHTS","SIGH","SILT","SLIGHT","STAG","STARLIT","STILT","STIR","STRAIT","TART","THAT","THIRST","THIS","TIGHTS","TILT","TRAILS","TRAIT","TRASH","HAIRS","HATS","HITS"]],[["SEA","SHE","ROSE","SHARE","SHORE","HORSE","SEAHORSE"],["EAR","ARE","HER","HARE","HEAR","ORE","ERASE","SEE","SHOES","EARS","SEAS","EASE","HERE","HERO","SHOE","ERA","ERAS","SEAR","ROE","OAR","SEER","ASH","HAS","RASH","AROSE","ASHORE","EASES","HEARS","HEROES","HOARSE","HOSE","SASH","SEASHORE","SEES","SHEAR","SHEER","SOAR","SORE"]],[["SEA","ASK","FAST","BEAR","STEAK","BREAK","BASKET","FASTER","BREAKFAST"],["SAT","SET","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","STAR","EAST","SEAT","REST","BAR","TAR","STARE","BAKE","BAT","EARS","FEAR","FAKE","BREAKS","BAKER","BEAST","BRAKE","FEAST","AFTER","FARE","TAB","BEAT","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","BRA","RATES","ARK","BARE","BARK","BARKS","BARS","BASE","BASK","BASTE","BEAK","BEST","BET","BRAT","RAKE","SABER","SAKE","SKATE","SKATER","STAKE","STARK","STREAK","TAKE","TAKER","TAKES","TASK","TEAK","TREK","BEARS","BAKES","BATS","TREKS","AFAR","AREA","FAR","FAT","FATE","FEAT","FEATS","FETA","FRET","KARATE","RAFT","SAFE"]],[["OWL","FLOW","SNOW","WOLF","SELF","SLOW","LOWER","FLOWER","SUNFLOWER"],["ONE","SON","NOSE","ONES","SUN","USE","RUN","URN","NOR","ORE","RUE","RUNE","ROW","NOW","OWN","WORN","SURE","NURSE","SUE","ROSE","RULE","FLOWS","LURE","EON","EONS","NOES","EURO","OUR","ROE","WON","RUSE","USER","RUNS","URNS","SORE","ELF","FERN","FEW","FLEW","FLOUR","FLOWN","FLU","FOE","FOR","FORE","FOUL","FOUR","FOWL","FROWN","FUEL","FUN","FUR","FUSE","LENS","LONE","LORE","LOSE","LOW","NEW","NEWS","OURSELF","OWE","OWNER","ROLE","SEW","SEWN","SNORE","SOLE","SOUL","SOUR","SOW","SURF","SWORE","SWORN","WOE","WORE","WORSE","WORSEN","WREN","FLOWERS","OWLS","RUNES"]],[["BIRD","BLUE","RIDE","RULE","BUILD","BRIDE","BLUER","BLUEBIRD"],["RED","RUE","LIE","DUE","LURE","IRE","RIB","RILE","RUDE","BED","BIB","BID","BLUR","BLURB","BRED","BRIBE","BRIDLE","BRIE","BUD","BUILDER","BULB","BURIED","DELI","DIE","DIRE","DRIBBLE","DUEL","IDLE","LED","LID","LIED","LUBE","REBUILD","RID","RUB","RUBBLE","RULED"]],[["STAR","FISH","FAST","HAIR","SHIRT","SHAFT","STAIR","STARFISH"],["SAT","ART","RAT","HAT","AIR","TAR","HIT","SIT","HIS","HART","RATS","TARS","SIR","ASH","HAS","ITS","RASH","STIR","THIS","TRASH","SASH","FAR","FAT","RAFT","FAIR","FAIRS","FAITH","FIR","FIRST","FIST","FIT","FITS","HISS","RIFT","SHIFT","SIFT","SITS","STASH","STARS","HAIRS","HATS","HITS"]],[["FIRE","LIFE","RIFE","FLIES","FILES","FIRES","REELS","RIFLE","FIREFLIES"],["LIE","RISE","SIRE","SEE","SELF","IRE","SEER","RILE","SIR","ELF","FIR","EEL","ELSE","FEE","FEEL","FILE","FLEE","FLIER","FREE","FRIES","IRIS","ISLE","LIES","REEF","REEL","RELIEF","RIFF","SELFIE"]],[["WIND","MIST","TWIN","TOWN","STORM","SWORD","MINOR","SIT","DOWN","WINDSTORM"],["SON","TON","NOT","TONS","SNOT","NOR","ROW","WIN","NOW","OWN","IRON","WORN","TIN","MINT","INTO","SIN","SNOW","SORT","SOT","ION","WON","OMIT","SIR","ITS","STIR","SOW","SWORN","RID","DIM","DIRT","DORM","DOT","DROWN","INTRO","MID","MIDST","MIND","MOIST","MOST","MOW","NOD","NORM","RIM","RIND","RIOT","ROD","ROT","STOW","SWIM","TORN","TOW","TRIM","TRIO","TWO","WINDS","WISDOM","WIT","WITS","WORD","WORM","WORST","WRIST","WORDS","WORMS"]],[["RAIN","DROP","ROAD","PAIN","POND","RADIO","APRON","DRAIN","RAINDROP"],["PAN","NAP","RAN","AND","RIP","NOR","AIR","IRON","PIN","DARN","RAD","ION","OAR","RID","NOD","RIND","ROD","ADORN","AID","AIRDROP","ARID","DIP","DRIP","NIP","PAD","PAID","PAIR","PARDON","PIANO","POD","PRIOR","RAID","RAP","RAPID","ROAR"]],[["SNOW","LAKE","WAKE","WOLF","FLAKE","FALSE","FLOWS","FLAKES","SNOWFLAKE"],["LANE","LEAN","ONE","SON","NOSE","ONES","SEA","NOW","OWN","ASK","FAKE","OWL","FLOW","SELF","SLOW","LOAN","ALE","LEA","LEANS","ELAN","EON","EONS","NOES","WON","SAKE","SAFE","ELF","FEW","FLEW","FLOWN","FOE","FOWL","LENS","LONE","LOSE","LOW","NEW","NEWS","OWE","SEW","SEWN","SOLE","SOW","WOE","OWLS","ALOE","ALONE","ALSO","ANEW","ANKLE","AWE","AWOKE","ELK","FAN","FAWN","FLANK","FLASK","FLAW","FLEA","FOAL","FOLK","KALE","KNEW","KNOW","LAW","LAWN","LEAF","LEAK","LOAF","OAK","SALE","SALON","SANE","SANK","SAW","SEAL","SNAKE","SNEAK","SOAK","SOFA","SWAN","WALK","WAS","WEAK","WOKE"]],[["MOON","LION","LONG","THIN","LIGHT","NIGHT","MONTH","MOTION","MOONLIGHT"],["TON","NOT","TIN","MINT","INTO","HIT","LIT","ION","OMIT","GLINT","LINT","HILT","GLOOM","GOT","HIM","HINT","HOG","HOOT","HOT","IGLOO","LIMO","LOG","LOGO","LOOM","LOOT","LOT","LOTION","MIGHT","MOO","MOONLIT","MOTH","OIL","ONTO","THING","TOO","TOOL"]],[["SHIP","SPACE","CASE","CASH","PASS","CHASE","SPICE","SHAPE","SPACESHIP"],["SAC","APE","PEA","SEA","ICE","HIS","SHE","SEAS","PIPE","PIE","EPIC","ACE","ASH","HAS","SASH","HISS","ACHE","ACHES","APP","CAP","CAPE","CAPS","CHEAP","CHESS","CHIP","EACH","HEAP","HIP","PACE","PEACH","PHASE","SAP","SIP","SPA","CHIPS","CASES","SHIPS"]],[["SAND","LAND","LEAD","DEAL","LANE","CLEAN","DANCE","SCALE","PLANE","LANDSCAPE"],["SAC","PAN","PEN","PLAN","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","PANEL","SEA","END","DEN","AND","SPACE","CASE","ALE","ALP","LEA","NAPE","PENAL","PLEA","LEANS","ELAN","DEAN","ACE","LENS","LED","PAD","SALE","SANE","SEAL","CAP","CAPE","CAPS","PACE","SAP","SPA","ACNE","ADS","ASCEND","ASPEN","CAN","CANAL","CANDLE","CANE","CLAN","CLAP","CLASP","DALE","DECAL","LACE","LACES","LAD","LANCE","LANDS","LAPS","LAPSE","LEND","PALACE","PANDA","PECAN","PEDAL","PENS","PLACE","PLACED","PLACES","PLEAD","SAD","SALAD","SANDAL","SCAN","SCANDAL","SEND","SLAP","SLED","SNAP","SPADE","SPAN","SPEND"]],[["ROCK","STAR","COST","SORT","COAT","CART","TRACK","STACK","STOCK","ROCKSTAR"],["CAT","COAST","ACT","OAT","SAT","COT","CAST","CATS","OATS","TACO","COTS","TACOS","SCAT","SAC","ART","RAT","TAR","CAR","ASK","ASCOT","SOT","ACTS","COATS","RATS","TARS","OAR","ARC","ARK","CASK","RACK","SACK","SCAR","STARK","TACK","TASK","CARS","TRACKS","CARTS","SOAR","ROT","ROAR","OAK","SOAK","ACTOR","CARROT","CORK","CROAK","ROAST","SOCK","STORK","ROCKS"]],[["BOAT","LIFE","LATE","TAIL","BITE","TABLE","FABLE","FLOAT","LIFEBOAT"],["OAT","TOE","TEA","EAT","ATE","LET","TIE","LIE","TALE","TILE","BAT","LIT","LEFT","TAB","BEAT","ALE","LEA","ALT","TEAL","BIO","BOA","BET","FAT","FATE","FEAT","FETA","ELF","FOE","FIT","FILE","ALOE","FLEA","FOAL","LEAF","LOAF","LOT","OIL","ABLE","ALOFT","BAIT","BELT","BIT","BOIL","BOLT","FAIL","FELT","FLAT","FOIL","LAB","LIFT","LOBE","LOFT"]],[["BEE","BONE","BEEN","OBEY","HONE","EYE","HONEY","HONEYBEE"],["ONE","YEN","EON","BOY","BYE","EBONY","HEN","HEY"]],[["DRAG","GOLD","FOLD","ROAD","FROG","LADY","ANGRY","DRAGON","DRAGONFLY"],["RAN","RAG","AND","GRAND","NOR","LONG","LAND","LOAD","LOAN","RAY","DARN","GRAD","GRAN","NAG","RAD","RANG","OAR","LAG","FAR","FOR","NOD","ROD","ADORN","FAN","FOAL","LOAF","LOG","LAD","AGO","ALONG","ANY","DAY","DOG","DRY","FANG","FLAG","FLY","FOG","FOND","FRAY","FRY","GLAD","GLORY","GOAL","GOLF","GRAY","GROAN","LAY","LORD","OLD","ONLY","ORGAN","ROYAL","YARD","YARN","YOGA"]],[["TRUE","LURE","LEFT","FLUTE","BRUTE","BUTTER","FLYER","BUTTERFLY"],["LET","RYE","RUE","BLUE","RULE","BLUER","RUT","BET","FRET","ELF","FLU","FUEL","FUR","BLUR","LUBE","RUB","BELT","FELT","BYE","FLY","FRY","BURY","BUT","BUTLER","BUY","BUYER","BYTE","FLUTTER","FURY","LEFTY","LUTE","RELY","RUBY","TRULY","TRY","TUB","TUBE","TURF","TURTLE","UTTER","YET"]],[["PINE","PEEL","PIPE","LANE","APPLE","PLAIN","PANEL","ALPINE","PINEAPPLE"],["PAN","PEN","PLAN","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","LEAN","LINE","LIE","PAIN","PIE","PIN","ALE","ALP","LEA","NAPE","PENAL","PLEA","ELAN","ALIEN","LIEN","NAIL","EEL","NIP","APP","LIP","PAIL","PEEP","PILE"]],[["TALL","FARE","FELL","WATER","AFTER","LATER","ALERT","ALTER","FALL","WATERFALL"],["EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","LATE","LET","RAW","WAR","TAR","TALE","REAL","FEAR","LEFT","ALE","LEA","ERA","TARE","ALT","TEAL","EARL","AFAR","AREA","FAR","FAT","FATE","FEAT","FETA","FRET","RAFT","ELF","FEW","FLEW","AWE","FLAW","FLEA","LAW","LEAF","FELT","FLAT","ALL","ALTAR","AWARE","FALTER","FATAL","FLARE","FLATWARE","TELL","WAFER","WALL","WALLET","WEAR","WELL","WET"]],[["STAR","DUST","RUST","START","STRUT","TRUST","STATUS","STARDUST"],["SAT","ART","RAT","TAR","RATS","TARS","RAD","RUT","DART","TART","STARS","ADS","SAD","STUD","SUDS","TAUT","TRUSTS"]],[["TREE","REST","EARS","TRUE","RATE","TEAR","EATER","TEASE","EASTER","TREASURE"],["SAT","SET","EAR","TEA","ART","ARE","RAT","EAT","ATE","SEA","STAR","EAST","SEAT","USE","RUE","TAR","STARE","STEER","ERASE","SURE","SUE","SEE","EASE","RUST","ERA","TARE","ASTER","ERAS","SATE","SEAR","TEAS","RATS","EATS","TEARS","TARS","SUET","RUT","RESET","SEATER","SEER","TEASER","TEE","TERSE","RATES","TREES","RUSE","USER","ARREST","ERASER","RARE","REAR","REUSE"]],[["LAND","ROAD","LOAD","LOAN","GOLD","BOND","BRAND","GRAND","DRAGON","LONGBOARD"],["RAN","RAG","AND","DRAG","NOR","BARN","BOAR","ROB","BAN","BAR","LONG","DARN","GRAD","GRAN","NAG","RAD","RANG","BARON","BOA","BORN","BRA","BRAN","NAB","OAR","ORB","LAG","NOD","ROD","ADORN","LOG","LOGO","LAD","LAB","AGO","ALONG","DOG","GLAD","GOAL","GROAN","LORD","OLD","ORGAN","BAD","BAG","BALD","BAND","BANG","BLAND","BLOG","BLOOD","BOARD","BOLD","BOON","BRAG","BROAD","BROOD","DOOR","DROOL","GOOD","GRAB","LABOR","LAGOON"]],[["SAIL","FISH","HALF","LASH","FAIL","FLASH","SAILFISH"],[]],[["COAT","LINE","TAIL","TALE","COIN","STONE","SCALE","COASTLINE"],[]],[["SHIP","CHIP","RISK","WIRE","CREW","WISH","PRICE","SHIPWRECK"],[]],[["SAND","SEAL","TIDE","LAND","LEAN","STAND","ISLAND","TIDELANDS"],[]],[["SNOW","FALL","LOAN","FLOW","SLOW","LAWN","SWAN","SNOWFALL"],[]],[["RING","STAR","SING","NAIL","RAIL","TRAIL","GIANT","STARLING"],[]],[["FIRE","SIDE","RIDE","DEER","SEED","RISE","FRIED","DESIRE","FIRESIDE"],[]],[["MOON","BEAM","BONE","NAME","MEAN","BOOM","MOAN","BANE","MOONBEAM"],[]]],dailyPool=[[["BAT","TAB","TEA","BEAT","TABLE"],["EAT","ATE","LATE","LET","TALE","ALE","LEA","ALT","TEAL","BET","ABLE","BELT","LAB"]],[["SUN","RAY","RUN","RAYS","SUNRAY"],["RAN","URN","RUNS","URNS","ANY","YARN","SAY"]],[["EAT","TEA","LATE","TALE","LEAN","PETAL","PLATE","PLANET"],["PAN","PEN","PLAN","LANE","PLANE","NAP","PAL","LAP","APE","PEA","LEAP","PALE","PANE","PEAL","PANEL","TEN","NET","ATE","ANT","PLANT","PAT","PET","LET","TAP","TAN","PLEAT","NEAT","LENT","ALE","ALP","LEA","NAPE","PENAL","PLEA","PELT","ELAN","ALT","ANTE","APT","PANT","PATE","PEAT","PENT","TAPE","TEAL","PATEN"]],[["ICE","PIE","SPICE","PRICE","PRECISE"],["RICE","RIP","RIPE","RISE","SIRE","SEE","EPIC","IRE","PER","PIER","SEER","SIR","SIP","CREEP","CREPE","CRIES","CRISP","PEER","PIECE","PIERCE","RECIPE","SEEP","SPIRE","SPREE"]],[["PIN","PEN","PINE","SPIN","SPINE","SNIPE"],["SIN","PIE","SINE","NIP","SIP","PENS","PINES","SNIP"]],[["AIR","RAIN","TRAIN","GRAIN","RATING"],["ART","RAT","ANT","TAN","RAN","RAG","TAR","TIN","GIANT","TAG","RING","GAIN","GRAN","NAG","RANG","ANTI","GAIT","GNAT","GRANT","GRIN","GRIT","RANT","RIG","TANG"]],[["RED","RIDE","RIVER","DRIVER"],["IRE","DIE","DIRE","RID","DIVE","DIVER","DRIVE","RIDER"]],[["CAT","CAR","CART","TRACK","RACKET"],["ACT","EAR","TEA","TEAR","ART","ARE","RAT","EAT","ATE","RATE","TAR","RACE","CARE","ERA","TARE","ACE","ACRE","ARC","ARK","CAKE","CATER","CRATE","CREAK","RACK","RAKE","REACT","TACK","TAKE","TAKER","TEAK","TRACE","TREK"]]],areas=["Pine Valley","Amber Falls","Frost Peak","Twilight Ridge","Moonlit Pass","Honeywood","Glacier Lake","Coral Cliffs","Orchid Hills","Aurora Reach","Beacon Bay","Starlit Grove"];
@@ -146,17 +161,107 @@ sprite.forEach((row,j)=>[...row].forEach((a,i)=>{
 if(!inks[a])return;ctx.fillStyle=a==='k'&&j===4&&t%5<.12?o:inks[a];
 ctx.fillRect(x+i*2-14+(j>=9&&moving?Math.round(Math.sin(t*17)*(i<8?2:-2)):0),y+j*2-21+(i<5?Math.round(Math.sin(t*4)):0),2,2)}))
 }
+const animals=[
+ ['Fox','Ember',0],
+ ['Cat','Midnight',0,'#595988 #343453 #b9afeb #83f3d9',[
+ '        o    o','  oo    oo  oo',' o  o   oooooo',' o      dooowo',' o     ddoookwa','  o    daaaaaw','   ooooooooww','   dooooooow','    dooooow','    dd   dd','    ww   ww']],
+ ['Dog','Copper',0,'#e69446 #854327 #fff0c4 #38dcd1',[
+ '         oooo','        ddooow','       ddodokw',' w     ddodowwwk',' oo    ddooowww','  oo    aaaaaw','    oooooooow','   oowwooooww','   doowwwwow','    do    do','    ww    ww']],
+ ['Rabbit','Clover',0,'#fff6db #b194a9 #f69c9c #6bc858',[
+ '      oo  oo','      owo owo','      owo owo','       oo oo','       oooooo','      oooooko','     oooooooow',' oo oooodaaao',' oooowoodooo','   oowwdoooo','   doooo  ooo']],
+ ['Wolf','Frost',0,'#839fbf #384868 #e3f6ff #55e6ff',[
+ '       d   d','       od odd','      doooooo','     ddoodoakk','     dooowwwwwk','    ddowwwwww','   ddoooooww','  dooooooow',' doodowwwwd','ww  do   do','    ww    ww'],4],
+ ['Tiger','Blaze',140,'#ff962a #41283a #fff4c7 #95ff86',[
+ '         dd dd',' d       oodoo',' od     dododo','  oo    oooakow','   dooododowwwwk','   oododooowww','   dodoodooww','   oodooooow','   doowwwdo','   oo    oo','   ww    ww']],
+ ['Bear','Kodiak',95,'#a56340 #59313b #ffcc80 #ffcf4b',[
+ '        dd  dd','       doodoood','     doooooooo','   dooooooooko','  dooooooodowwwk','  dooooooodwww','  dooooooood','  ddoooooodd','  oddddddood','  doo    doo','  ddd    ddd']],
+ ['Dragon','Jade',0,'#32c4ab #126079 #a0fdcc #ffcb50',[
+ '    d    a  a','   dod   oaaoo','   dood dooooo','   dowodddoakoo',' a dowwooowwwwk',' o ddowdoowww','  oodddooow','   ooooooww','   doowwwo','    do   do','    aa   aa'],12]
+]
+const winsFor=s=>puzzles.reduce((n,_,i)=>n+(s.games[i]?.won===true?1:0),0)
+const ownsPet=(i,s=state)=>!!animals[i]&&(animals[i][5]?winsFor(s)>=animals[i][5]:!animals[i][2]||!!s.pets?.includes(i))
+function validPets(s){
+ return (s.pets===undefined||Array.isArray(s.pets)&&s.pets.every(i=>Number.isInteger(i)&&animals[i]?.[2]>0)&&new Set(s.pets).size===s.pets.length)&&(s.pet===undefined||Number.isInteger(s.pet)&&ownsPet(s.pet,s))
+}
+const newTraveler=lastSave===undefined
+if(!validPets(state)){local=false;state.pet=0;state.pets=[]}
+if(lastSave&&local&&state.pet===undefined){
+ try{if(!localStorage.wordboundBefore08)localStorage.wordboundBefore08=lastSave}catch{}
+}
+function equipPet(i,buy=false){
+ if(!Number.isInteger(i)||!animals[i]||conflict)return false
+ const original={pet:state.pet,pets:state.pets,coins:state.coins},wasLocal=local
+ let price=animals[i][2]
+ if(!ownsPet(i)){
+ if(!buy||!price||state.coins<price||!local)return false
+ state.pets=[...(state.pets||[]),i];state.coins-=price
+ }
+ state.pet=i;update();if(wasLocal&&!local){Object.assign(state,original);update();closePanel();say("Could not save. Reload before changing companions.");return false}return true
+}
+function traveler(ctx,x,y,t,move,id=state.pet??0){
+ x=Math.round(x);y=Math.round(y)
+ if(!id||!animals[id])return drawFox(ctx,x,y,state.fox,t,move)
+ let [o,d,w,a]=animals[id][3].split(' '),ink={o,d,w,a,k:'#17192c'},rows=animals[id][4]
+ let beat=Math.sin(t*(id===6?10:id===3?14:18)),hop=id===3||id===7
+ if(move&&hop)y-=Math.round(Math.max(0,beat)*(id===3?5:3))
+ if(!move)y-=Math.round(.5+.5*Math.sin(t*2.8))
+ const pose=[]
+ rows.forEach((row,j)=>[...row].forEach((ch,i)=>{
+ if(!ink[ch])return
+ let tail=i<3&&id!==6&&id!==3
+ let foot=j>=9&&move&&!hop
+ let xx=x+2*i-15+(foot?Math.round(beat*(i<7?2:-2)):0)
+ let yy=y+2*j-21+(tail?Math.round(Math.sin(t*5+i*.45)*1.5):0)
+ if(id===7&&i>2&&i<8&&j<5)yy+=Math.round(Math.sin(t*6)*(5-j)*.48)
+ if(id===3&&j<4)xx+=Math.round(Math.sin(t*3)*(4-j)*.5)
+ pose.push([xx,yy,ch==='k'&&i<14&&t%4<.12?o:ink[ch]])
+ }))
+ ctx.fillStyle='#17192c'
+ for(let [u,v] of pose){ctx.fillRect(u-1,v,4,2);ctx.fillRect(u,v-1,2,4)}
+ for(let [u,v,color] of pose){ctx.fillStyle=color;ctx.fillRect(u,v,2,2)}
+}
+let previewPet=0
+function petScene(t){
+ if(!box.open||displayMode!=='pets'||!$('petScene'))return
+ let p=$('petScene').getContext('2d'),id=previewPet
+ const r=(col,x,y,w,h)=>{p.fillStyle=col;p.fillRect(Math.round(x),Math.round(y),w,h)}
+ let sky=p.createLinearGradient(0,0,0,45);sky.addColorStop(0,'#263466');sky.addColorStop(1,'#ed947d');r(sky,0,0,180,58)
+ for(let j=-9;j<=9;j++){let b=Math.round(Math.sqrt(81-j*j));r('#ffdd95',139-b,19+j,2*b,1)}
+ for(let i=0;i<28;i++)r('#fff1c8',i*47%180,i*13%23,1,1)
+ for(let i=0;i<180;i+=2){r('#634a70',i,31+6*Math.sin(i*.09)+4*Math.cos(i*.17),2,32);r('#233b56',i,37+5*Math.cos(i*.11)+3*Math.sin(i*.42),2,26)}
+ r('#27617a',0,46,180,12)
+ for(let j=0;j<16;j++)r('#78c3bb',(j*37+t*8)%180,47+j%11,7,1)
+ for(let j=0;j<20;j++)board(p,j*9,39,9,state.bridge)
+ for(let x of [18,161]){r('#34223b',x-1,18,3,29);r('#ffb854',x-3,13,7,9);r('#fff9bc',x-1,14,3,6);r('#3e2940',x-4,12,9,2)}
+ traveler(p,90+14*Math.sin(t*.9),38,t,true,id)
+}
+function petShop(id=state.pet??0,starter=false){
+ previewPet=id
+ let [species,name,price,,,goal]=animals[id],owned=ownsPet(id),active=(state.pet??0)===id
+ let status=goal&&!owned?winsFor(state)+' / '+goal+' bridges completed':owned?(active?'Currently traveling with you':'Ready to travel'):'Unlock for '+price+' coins'
+ let btn=active?'Play with '+species:owned?'Equip '+species:goal?'Complete '+goal+' bridges':state.coins<price?'Need '+(price-state.coins)+' more coins':'Buy & equip · '+price
+ panel('<div class=petHead><h2>'+(starter?'Pick a companion':'Companions')+'</h2><span><i></i> '+state.coins+'</span></div><canvas id=petScene width=180 height=58></canvas><div class=petHead><strong>'+(id?name:goods[state.fox][0])+' · '+species+'</strong><small>'+status+'</small></div><div class=petGrid>'+animals.map(([s,n,c,,,g],i)=>'<button data-pet="'+i+'" aria-pressed="'+(id===i)+'"><canvas width=40 height=30 id=pet'+i+'></canvas>'+s+'<small>'+((state.pet??0)===i?'Equipped':ownsPet(i)?(i<4?'Free':'Owned'):g?g+' wins':c+' coins')+'</small></button>').join('')+'</div><button id=takePet class=gold '+(!owned&&(goal||price>state.coins||!local)?'disabled':'')+'>'+btn+'</button><div class=petLinks><button id=toGear>Coats & bridges</button><button id=petClose>Back to game</button></div>','pets')
+ animals.forEach((_,i)=>traveler($('pet'+i).getContext('2d'),20,26,1,false,i))
+ box.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>petShop(+b.dataset.pet,starter))
+ $('takePet').onclick=()=>{
+ if(previewPet!==id)return
+ if(!owned&&price&&!goal&&state.coins>=price&&$('takePet').textContent!=='Confirm · '+price+' coins'){$('takePet').textContent='Confirm · '+price+' coins';return}
+ if(equipPet(id,!owned)){closePanel();say(species+' equipped'+(local?'':' for this session'))}
+ }
+ $('toGear').onclick=shop;$('petClose').onclick=closePanel;petScene(1)
+}
+
 function purchase(i){
 const item=goods[i],kind=i<3?'fox':'bridge';
 if(!state.owned.includes(i)){if(state.coins<item[1])return false;state.coins-=item[1];state.owned.push(i)}
-state[kind]=i;update();return true
+state[kind]=i;if(i<3)state.pet=0;update();return true
 }
 const guide=$('guide'),guideKey='wordbound.guides.v1';
 let seen={},topic='',step=0,fromIndex=false;
 try{seen=JSON.parse(localStorage.getItem(guideKey)||'{}')||{}}catch{}
 const topics={
 welcome:['Getting started',[
-['Welcome to Wordbound','Every letter builds one block. Fill all the word slots to get your fox across the river. Take your time. There’s no timer.','bridge'],
+['Welcome to Wordbound','Every letter builds one block. Fill all the word slots to get your companion across the river. Take your time. There’s no timer.','bridge'],
 ['Connect the letters','Swipe across <strong>C, A, T</strong> and lift your finger, or tap the letters and press <strong>Submit</strong>. Use each tile once per word. The center button mixes the letters.','cat'],
 ['Earn coins and hints','Words outside the slots earn <strong>5 coins</strong> each, once per round. Tap a gold <strong>Secret word</strong> badge for a clue. Solving it also earns a free hint. Hints reveal one letter and use free hints first, then 10 coins.','coins'],
 ['Find your way','Use <strong>☰</strong> for levels and the daily puzzle. Below the letters, <strong>World map</strong> shows events and <strong>My island</strong> holds your decorations. Tap <strong>How to play</strong> to revisit any guide.','map']
@@ -177,7 +282,7 @@ event:['Expert crossings',[
 ['Bring your prize home','Finish all three before the event ends. Open <strong>My island</strong> and choose your new decoration or weather effect. You keep the reward after the event ends.','snow']
 ]],
 shop:['Trail shop',[
-['Dress up your crossing','Spend coins on fox coats or bridge styles. <strong>Buy</strong> equips an item immediately. Tap <strong>Equip</strong> to change back for free. Looks don’t affect puzzle difficulty.','coins'],
+['Dress up your crossing','Tap the portrait by the river to choose a companion. Four are free. Win campaign bridges to unlock Wolf and Dragon, or spend coins on Bear and Tiger. Choosing a fox coat switches you back to Fox. <strong>Buy</strong> equips an item immediately. Tap <strong>Equip</strong> to change back for free. Looks don’t affect puzzle difficulty.','coins'],
 ['Looking for island items?','Win them through <strong>World map</strong> events. Open <strong>My island</strong> and tap <strong>Collection</strong> to see which world awards each item.','isle']
 ]]};
 function guideArt(kind){
@@ -194,7 +299,7 @@ oval('#f5bd74',104,57,79,20);oval('#93d375',104,54,77,19);
 pine(50,54);pine(63,45);pine(142,50);pine(157,52);
 r('#e8ae61',91,33,25,20);for(let i=0;i<15;i++)r(i%3?'#ce4939':'#932f37',103-i,20+i,2*i+1,2);
 r('#674036',101,41,6,12);r('#fff483',94,38,5,6);r('#ffe690',110,38,4,6);
-drawFox(ctx,126,67,state.fox,1,false);
+traveler(ctx,126,67,1,false);
 for(let x of [73,93]){r('#276056',x-4,59,9,2);r('#276056',x,55,2,10)}
 if(kind==='place'){oval('#fff0a7',73,59,10,10);pine(73,63)}
 if(frost)for(let i=0;i<70;i++)r('#fffdfa',i*73%208,i*39%78+(i%21)*3%37,2,2)
@@ -204,7 +309,7 @@ ctx.fillStyle='#fff5ac';ctx.font='bold 20px system-ui';ctx.fillText('✦',134,19
 }else{
 for(let x of [0,164]){r('#744d42',x,51,44,29);r('#a5da60',x,49,44,5);pine(x+12,49)}
 for(let j=0;j<10;j++)board(ctx,44+j*12,50,12,state.bridge)
-drawFox(ctx,kind==='cat'?52:86,49,state.fox,1,false)
+traveler(ctx,kind==='cat'?52:86,49,1,false)
 if(kind==='cat')for(let i=0;i<3;i++){let x=76+28*i;r('#ffba49',x,28,28,3);oval('#ffe9ad',x,29,11,11);ctx.fillStyle='#153749';ctx.font='bold 14px system-ui';ctx.fillText('CAT'[i],x-5,34)}
 if(kind==='coins')for(let i=0;i<3;i++){let x=111+16*i,y=34-i%2*8;oval('#c46b24',x,y,6,7);oval('#ffd75c',x,y-1,5,6);r('#fffcb6',x-1,y-4,2,6)}
 }
@@ -216,7 +321,7 @@ topic=name;step=0;fromIndex=index;guide.showModal();drawGuide()
 function firstGuide(name){if(!seen[name])openGuide(name)}
 function dismissGuide(){
 if(topic){seen[topic]=true;try{localStorage.setItem(guideKey,JSON.stringify(seen))}catch{}}
-guide.close()
+guide.close();if(topic==="welcome"&&!fromIndex&&newTraveler&&state.pet===undefined&&!box.open)petShop(0,true)
 }
 guide.oncancel=e=>{e.preventDefault();dismissGuide()};
 function drawGuide(){
@@ -235,16 +340,16 @@ guide.scrollTop=0;
 }
 $('how').onclick=()=>openGuide('',true);
 
-function shop(){
-box.innerHTML='<h2>Trail shop</h2><p><i></i> '+state.coins+' coins · Keep every look you buy</p>'+goods.map(([name,price],i)=>{
-let owned=state.owned.includes(i),active=state.fox===i||state.bridge===i;
+function shop(){displayMode="";
+box.innerHTML='<h2>Trail shop</h2><p><i></i> '+state.coins+' coins · Keep every look you buy</p><button id=companions class=gold>Choose companion</button>'+goods.map(([name,price],i)=>{
+let owned=state.owned.includes(i),active=(!state.pet&&state.fox===i)||state.bridge===i;
 return (i===0?'<h3>Fox coats</h3>':i===3?'<h3>Bridge styles</h3>':'')+'<div class=item><canvas width=36 height=24 id=item'+i+'></canvas>'+name+'<button data-buy="'+i+'" '+(active||!owned&&price>state.coins?'disabled':'')+' class="'+(owned?'':'gold')+'">'+(active?'Equipped':owned?'Equip':'Buy '+price)+'</button></div>'
 }).join('')+'<p>Cosmetics only · Switch owned styles for free</p><button id=back>Back to game</button>';
-goods.forEach((a,i)=>{let ctx=$('item'+i).getContext('2d');if(i<3)drawFox(ctx,17,22,i,1,false);else for(let j=0;j<4;j++)board(ctx,j*9,8,9,i)});
+$('companions').onclick=()=>petShop();goods.forEach((a,i)=>{let ctx=$('item'+i).getContext('2d');if(i<3)drawFox(ctx,17,22,i,1,false);else for(let j=0;j<4;j++)board(ctx,j*9,8,9,i)});
 box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{purchase(+b.dataset.buy);shop()});
 $('back').onclick=()=>box.close();if(!box.open)box.showModal()
 }
-$('cash').onclick=()=>{if(!locked){shop();firstGuide('shop')}};
+$('petShortcut').onclick=()=>{if(!locked)petShop()};$('cash').onclick=()=>{if(!locked){shop();firstGuide('shop')}};
 let ac,master,clock,beat=0,nextTime;
 function tone(note,start,length,level){
 let osc=ac.createOscillator(),gain=ac.createGain();osc.frequency.value=440*2**((note-69)/12);
@@ -429,7 +534,7 @@ if(k===10){oval('#e8ffff',x,y-4,18,8);oval('#81d6fc',x,y-4,16,6);rect('#ffffffbb
 if(k===14){for(let j=0;j<25;j++){let w=4+Math.floor(j/7);rect(j%12<6?'#fff3d6':'#d84c3b',x-w,y-25+j,w*2,1)}rect('#29354b',x-7,y-32,14,8);rect('#ffef81',x-4,y-31,8,5);for(let j=0;j<6;j++)rect('#be4739',x-j,y-38+j,2*j+1,1);oval('#ffe68c66',x,y-28,9+2*Math.sin(t*3),9);rect('#31344a',x-2,y-7,5,7)}
 if(k===15)for(let j=-1;j<=1;j++){let X=x+j*10,Y=y-15+8*Math.abs(j);oval('#5fffff45',X,Y,10,10);rect('#fff7cd',X-2,Y,4,y-Y);oval('#703fa2',X,Y,7,5);oval('#75ffed',X,Y-2,6,3);rect('#fff',X-1,Y-4,3,2);rect('#fffbb6',X+4,Y-8+Math.sin(t*3+j)*3,2,2)}
 }
-drawFox(q,155+Math.sin(t*.31)*35,184,state.fox,t,true)
+traveler(q,155+Math.sin(t*.31)*35,184,t,true)
 for(let j=0;j<80;j++){
 let x=(j*73+Math.sin(j+t)*5+320)%320,y=(j*83+t*(sky===7?105:12))%210;
 if(sky===2||sky===7)rect('#eefaffce',x,y,sky===2?2:1,sky===2?2:7);
@@ -489,6 +594,8 @@ box.innerHTML='<h2>Bonus words</h2><p>'+g.extra.length+' found · '+(g.extra.len
 $('returnGame').onclick=()=>box.close();box.showModal()
 }
 function update(){
+let badge=$('petBadge').getContext('2d');badge.clearRect(0,0,40,30);traveler(badge,20,26,1,false)
+$('petShortcut').setAttribute('aria-label','Choose companion · '+animals[state.pet??0][0]);
 $('secret').hidden=!mystery;
 $('secret').classList.toggle('found',!!g.secret);
 if(mystery)$('secret').textContent=g.secret?'✦ '+mystery[0]+' · Found':'✦ Secret word · Tap for clue';
@@ -544,6 +651,7 @@ function checkTransfer(data){
  const check=x=>{if(!x)throw Error('Unsupported save')};
  const list=(a,max)=>Array.isArray(a)&&a.every(i=>integer(i,max))&&new Set(a).size===a.length;
  check(data?.format==='wordbound-1'&&s&&integer(s.coins)&&integer(s.hintBank)&&integer(s.unlocked,47)&&integer(s.current,s.unlocked));
+ check(validPets(s));
  check(list(s.owned,5)&&integer(s.fox,2)&&s.bridge>=3&&s.owned.includes(s.fox)&&s.owned.includes(s.bridge)&&typeof s.music==='boolean');
  check(list(s.prizes,11)&&(s.sky===-1||s.prizes.includes(s.sky)&&!kinds.includes(s.sky)));
  check(Array.isArray(s.plots)&&s.plots.length===15&&s.plots.every(i=>i===null||integer(i,2)||integer(i,15)&&kinds.includes(i-4)&&s.prizes.includes(i-4)));
@@ -566,7 +674,7 @@ function checkTransfer(data){
  return s
 }
 function emptyProfile(){
- return local&&state.coins===30&&!state.unlocked&&!state.visit&&!state.due&&!state.prizes.length&&!state.hintBank&&state.owned.length===2&&JSON.stringify(state.plots)==='[0,null,2,null,0,null,1,null,1,null,null,null,null,null,null]'&&Object.values(state.games).every(r=>!r.found.length&&!r.extra.length&&!r.won&&!r.skipped&&!Object.keys(r.h).length)
+ return local&&!state.pets?.length&&state.coins===30&&!state.unlocked&&!state.visit&&!state.due&&!state.prizes.length&&!state.hintBank&&state.owned.length===2&&JSON.stringify(state.plots)==='[0,null,2,null,0,null,1,null,1,null,null,null,null,null,null]'&&Object.values(state.games).every(r=>!r.found.length&&!r.extra.length&&!r.won&&!r.skipped&&!Object.keys(r.h).length)
 }
 function transfer(){
  panel('<h2>Save &amp; transfer</h2><p>Keep this file in Files or Drive. To move devices, open this menu in a fresh game and choose the file. Saves do not sync automatically.</p><a id=downloadSave download="Wordbound-'+day+'-L'+(state.current+1)+'.json">Download backup · '+state.coins+' coins</a>'+(emptyProfile()?'<label>Choose a Wordbound backup<br><input id=saveFile type=file accept=".json,application/json"></label><p id=backupStatus role=status></p><button id=restore hidden>Restore this save</button>':'<p>Restore is only available in a fresh game to protect your progress.</p>')+'<br><button id=backMenu>Back to crossings</button>');
@@ -600,6 +708,7 @@ if(mystery&&!g.secret){
 box.innerHTML+='<p>There’s still a secret word here.</p><button id=hunt>Keep looking</button>';
 $('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('skip').disabled=false;$('skip').textContent='Finish';say('Tap the secret badge for a clue')}
 }
+if(fresh&&n>=0){let reward=animals.find(a=>a[5]===winsFor(state));if(reward)box.innerHTML+='<p style="color:#ffda84">✦ '+reward[0]+' unlocked! Tap the portrait on your next crossing.</p>'}
 box.innerHTML+='<br><button id=mapWon>World map</button><button id=isleWon>My island</button><button id=wonMenu>Crossings &amp; saves</button>';
 $('wonMenu').onclick=menu;$('mapWon').onclick=()=>atlas();$('isleWon').onclick=island;
 if(mystery&&!g.secret)$('hunt').onclick=()=>{box.close();locked=false;hunting=true;$('skip').disabled=false;$('skip').textContent='Finish';say('Tap the secret badge for a clue')};
@@ -709,7 +818,7 @@ if(end>0&&end<span){let h=82-arch(end);R('#fff3a9',L+end-2,h,2,9);for(let j=0;j<
 if(walk<total)arrival=0;else arrival+=dt;
 let moving=walk<built||(walk===total&&arrival<200);
 let x=L-10+walk*dx+Math.min(1,arrival/200)*20,y=82-arch(x-L)-(moving?Math.abs(Math.sin(t*15))*3:0);
-drawFox(c,Math.round(x),Math.round(y),state.fox,t,moving);
+traveler(c,x,y,t,moving);petScene(t);
 if(moving||arrival>0&&arrival<600)for(let i=0;i<10;i++){let p=(i*.37+t*1.6)%1;R('#fff5ac',x-9+Math.cos(i*8)*p*18,y-3-18*p,2-p,2-p)}
 if(active){
 let w=active.world
